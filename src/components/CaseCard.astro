@@ -3,7 +3,7 @@ import BeforeAfter from './BeforeAfter.astro';
 import Icon from './Icon.astro';
 import Img from './Img.astro';
 import type { Case } from '../lib/data';
-import { doctorBySlug, doctorUrl, serviceBySlug, serviceUrl } from '../lib/data';
+import { doctorBySlug, doctorUrl, serviceBySlug, serviceUrl, imgUrl } from '../lib/data';
 
 interface Props {
   item: Case;
@@ -23,11 +23,11 @@ const docs = c.doctors.map(doctorBySlug);
         <div class="case__thumbs">
           {c.pairs.slice(1).map((p, i) => (
             <>
-              <a href={`${p.before}-1200.webp`} data-lightbox={c.id} data-caption={`До лікування — ${c.title}`} class="case__thumb">
+              <a href={imgUrl(p.before, 1200)} data-lightbox={c.id} data-caption={`До лікування — ${c.title}`} class="case__thumb">
                 <Img src={p.before} alt="" sizes="160px" max={640} />
                 <span>До</span>
               </a>
-              <a href={`${p.after}-1200.webp`} data-lightbox={c.id} data-caption={`Після лікування — ${c.title}`} class="case__thumb">
+              <a href={imgUrl(p.after, 1200)} data-lightbox={c.id} data-caption={`Після лікування — ${c.title}`} class="case__thumb">
                 <Img src={p.after} alt="" sizes="160px" max={640} />
                 <span>Після</span>
               </a>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Img from '../components/Img.astro';
-import { gallery } from '../lib/data';
+import { gallery, imgUrl } from '../lib/data';
 const total = gallery.reduce((n, g) => n + g.images.length, 0);
 ---
 
@@ -35,7 +35,7 @@ const total = gallery.reduce((n, g) => n + g.images.length, 0);
         {
           gallery.flatMap((g) =>
             g.images.map((im, i) => (
-              <a href={`${im}-1400.webp`} class="gmasonry__item" data-lightbox="gallery" data-caption={g.title} data-cat={g.id}>
+              <a href={imgUrl(im, 1400)} class="gmasonry__item" data-lightbox="gallery" data-caption={g.title} data-cat={g.id}>
                 <Img src={im} alt={`${g.title}: фото ${i + 1}`} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 25vw" max={480} />
               </a>
             )),

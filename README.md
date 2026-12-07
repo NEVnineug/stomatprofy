@@ -21,6 +21,17 @@ npm run preview   # перегляд зібраного сайту
 Вміст `dist/` — звичайні HTML/CSS/JS/зображення, їх можна викласти на будь-який хостинг (Netlify, Vercel,
 Cloudflare Pages, nginx тощо).
 
+## Перегляд на GitHub Pages
+
+Workflow `.github/workflows/pages.yml` після кожного пушу збирає сайт і публікує його за адресою
+https://nevnineug.github.io/stomatprofy/. Перед публікацією `tools/rebase.mjs` додає префікс `/stomatprofy/` до всіх
+посилань, а `tools/check-links.mjs` зупиняє збірку, якщо якесь внутрішнє посилання чи зображення не існує.
+Попередня копія закрита від індексації (`noindex`), щоб не конкурувати в пошуку з основним доменом.
+
+Одноразове налаштування: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Адресу для форми запису можна задати змінною репозиторію `PUBLIC_FORM_ENDPOINT`
+(Settings → Secrets and variables → Actions → Variables).
+
 ## Форма запису
 
 Форма (на сторінках і у спливному вікні «Записатися») надсилає JSON `POST` на адресу зі змінної середовища
