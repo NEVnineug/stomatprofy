@@ -1,0 +1,533 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import { clinic, yearsOfWork } from '../config';
+import { doctors, services, plural } from '../lib/data';
+
+const years = yearsOfWork();
+const fields = ['Терапія', 'Хірургія', 'Ортопедія', 'Ортодонтія', 'Ендодонтія', 'Гнатологія'];
+const docsPreview = doctors.filter((d) => d.photo).slice(0, 4);
+---
+
+<Base
+  title="Про клініку: командний підхід з 1995 року"
+  description={`«Стоматпрофі» — стоматологічна клініка у Львові з ${clinic.founded} року. Міждисциплінарна команда, цифрові технології, прогнозоване лікування та співпраця зі страховими компаніями.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Про клініку' }]} />
+      <div class="ahero">
+        <div>
+          <span class="eyebrow">Про клініку</span>
+          <h1>Команда, яка <em>лікує разом</em></h1>
+        </div>
+        <p class="lead">
+          З {clinic.founded} року ми розвиваємо комплексний (міждисциплінарний) підхід: для кожного клінічного випадку
+          формується своя команда фахівців. Це дає максимально прогнозовані результати лікування.
+        </p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="ahero__img" data-reveal>
+        <Img src="/img/hero/slide-4" alt="Команда клініки «Стоматпрофі»" eager sizes="(max-width: 1320px) 100vw, 1280px" />
+        <dl class="ahero__stats">
+          <div><dt>{years}</dt><dd>{plural(years, 'рік', 'роки', 'років')} роботи</dd></div>
+          <div><dt>{doctors.length}</dt><dd>лікарів і технік</dd></div>
+          <div><dt>{services.length}</dt><dd>напрямків</dd></div>
+          <div><dt>2</dt><dd>зміни щодня</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="section-head">
+        <span class="eyebrow">Філософія</span>
+        <h2>Здорові зуби — <em>фундамент здоров’я</em></h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p>
+          Здорові красиві зуби — це не тільки красива усмішка як запорука успіху, а й фундамент здоров’я загалом. Водночас
+          лікування зубів для багатьох — тема делікатна, пов’язана з неприємними відчуттями та попереднім негативним
+          досвідом.
+        </p>
+        <p>
+          Професіоналізм і кваліфікація лікарів, технічна оснащеність клініки, передові технології та сучасні матеріали,
+          адекватні ціни й індивідуальний підхід — так кожен пацієнт може з максимальним комфортом позбутися проблем, які
+          його турбують.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Командний підхід</span>
+        <h2>Як ми <em>формуємо команду</em> під ваш випадок</h2>
+        <p class="lead">
+          Навіть найкращий спеціаліст не завжди може самотужки допомогти в складному випадку. Наш командний підхід
+          вироблявся роками одними й тими ж лікарями з урахуванням досвіду закордонних партнерів.
+        </p>
+      </div>
+      <div class="flow">
+        <div class="flow__card" data-reveal>
+          <span class="flow__tag">Невелика проблема</span>
+          <h3>Наприклад, карієс</h3>
+          <p>Її вирішує один лікар — стоматолог-терапевт.</p>
+          <div class="flow__team"><span><Icon name="tooth" />Терапевт</span></div>
+        </div>
+        <div class="flow__arrow" aria-hidden="true"><Icon name="arrow" /></div>
+        <div class="flow__card flow__card--accent" data-reveal style="--d:.08s">
+          <span class="flow__tag">Складний випадок</span>
+          <h3>Відсутність зубів, неправильний прикус</h3>
+          <p>На консультацію одразу запрошуються кілька фахівців, які разом складають план лікування.</p>
+          <div class="flow__team">
+            <span><Icon name="crown" />Ортопед</span>
+            <span><Icon name="braces" />Ортодонт</span>
+            <span><Icon name="implant" />Імплантолог</span>
+          </div>
+        </div>
+      </div>
+      <div class="split split--narrow">
+        <p class="muted" data-reveal>
+          Командний підхід — це не лише праця кількох фахівців. Кожен учасник має досвід у своїй галузі та розуміє
+          можливості й труднощі колег. Погляди можуть відрізнятися — і саме завдяки спільним зусиллям вдається точно виявити
+          проблему та знайти найефективніше рішення.
+        </p>
+        <ul class="fields" data-reveal style="--d:.08s">
+          {fields.map((f) => <li><Icon name="check" />{f}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container stat50">
+      <div class="stat50__num" data-reveal>≈50<span>%</span></div>
+      <div data-reveal style="--d:.08s">
+        <h2>пацієнтів приходять до нас <em>після лікування в інших клініках</em></h2>
+        <p>
+          Вони нещодавно проходили серйозне лікування, але відчувають дискомфорт або незадоволені результатом. Причини —
+          недостатнє обстеження, поспіх, обмеження в часі, непланове лікування. Саме тому ми починаємо з діагностики й
+          плану, а не з бормашини.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container history">
+      <div class="history__formula" data-reveal>
+        <span>Львів</span><i>+</i><span>зуб</span><i>=</i><span class="history__brand">Стоматпрофі</span>
+      </div>
+      <div class="split">
+        <div class="section-head">
+          <span class="eyebrow">Історія</span>
+          <h2>Найдавніша школа <em>стоматології в Україні</em></h2>
+        </div>
+        <div class="prose" data-reveal>
+          <p>
+            Стоматологія і Львів мають давню спільну історію: перші відомості про кафедру зуболікування при
+            медико-хірургічному інституті Львівського університету датуються <b>1828 роком</b>.
+          </p>
+          <p>
+            Наші спеціалісти, пам’ятаючи про витоки, творять нову історію — точніше, сотні історій, у яких головні (й
+            усміхнені) герої — задоволені пацієнти. Для них ця формула виявилася правильною.
+          </p>
+        </div>
+      </div>
+      <ol class="tl">
+        <li data-reveal><b>1828</b><span>Кафедра зуболікування у Львівському університеті</span></li>
+        <li data-reveal style="--d:.06s"><b>{clinic.founded}</b><span>Заснування клініки «Стоматпрофі»</span></li>
+        <li data-reveal style="--d:.12s"><b>2025</b><span>Співзасновник клініки здобув ступінь доктора медичних наук</span></li>
+        <li data-reveal style="--d:.18s"><b>Сьогодні</b><span>{doctors.length} фахівців, {services.length} напрямків, дві зміни</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Лікарі</span>
+          <h2>Познайомтеся з <em>командою</em></h2>
+        </div>
+        <a href="/spetsialisty/" class="btn btn--ghost">Усі спеціалісти <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {docsPreview.map((d) => <DoctorCard doctor={d} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container more">
+      <a href="/photogallery/" class="more__card" data-reveal>
+        <Img src="/img/gallery/komanda-03" alt="" sizes="(max-width: 760px) 100vw, 33vw" max={640} />
+        <span><b>Фотогалерея</b>Кабінети, обладнання та робочі моменти<Icon name="arrow" /></span>
+      </a>
+      <a href="/cases/" class="more__card" data-reveal style="--d:.06s">
+        <Img src="/img/cases/case2-1-after" alt="" sizes="(max-width: 760px) 100vw, 33vw" max={640} />
+        <span><b>Результати лікування</b>Клінічні кейси до і після<Icon name="arrow" /></span>
+      </a>
+      <a href="/finansy/prohnoz/" class="more__card" data-reveal style="--d:.12s">
+        <Img src="/img/gallery/komanda-08" alt="" sizes="(max-width: 760px) 100vw, 33vw" max={640} />
+        <span><b>Прогноз лікування</b>Як ми зберігаємо результат<Icon name="arrow" /></span>
+      </a>
+    </div>
+    <div class="container">
+      <div class="insure">
+      <Icon name="shield" />
+      <p>
+        Співпрацюємо зі страховими компаніями за програмою добровільного медичного страхування:
+        <b>{clinic.insurers.map((i) => `«${i}»`).join(', ')}</b>.
+      </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ahero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+  }
+  .ahero h1 {
+    margin: 0;
+  }
+  .ahero .lead {
+    margin: 0;
+  }
+  .ahero__img {
+    position: relative;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 21 / 9;
+    background: var(--sand);
+  }
+  .ahero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
+  .ahero__stats {
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.25);
+    backdrop-filter: blur(14px);
+  }
+  .ahero__stats div {
+    padding: 1rem 1.3rem;
+    background: rgb(42 10 16 / 0.55);
+    color: #fff;
+  }
+  .ahero__stats dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+    line-height: 1.1;
+  }
+  .ahero__stats dd {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .split .section-head {
+    margin-bottom: 0;
+  }
+  .split--narrow {
+    margin-top: 3rem;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 0.8fr auto 1.2fr;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+  .flow__card {
+    padding: 2rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .flow__card--accent {
+    background: var(--wine-700);
+    border-color: var(--wine-700);
+    color: #fff;
+  }
+  .flow__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--wine-700);
+    margin-bottom: 0.8rem;
+  }
+  .flow__card--accent .flow__tag {
+    color: var(--wine-100);
+  }
+  .flow__card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+  .flow__card p {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .flow__team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .flow__team span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .flow__team :global(.icon) {
+    width: 18px;
+    height: 18px;
+    color: var(--wine-700);
+  }
+  .flow__arrow {
+    display: grid;
+    place-items: center;
+    color: var(--wine-600);
+  }
+  .flow__arrow :global(.icon) {
+    width: 28px;
+    height: 28px;
+  }
+  .fields {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1rem;
+  }
+  .fields li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .fields :global(.icon) {
+    width: 20px;
+    height: 20px;
+    color: var(--wine-600);
+  }
+  .stat50 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem 4rem;
+    align-items: center;
+  }
+  .stat50__num {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 3rem + 8vw, 10rem);
+    line-height: 0.9;
+    color: #fff;
+  }
+  .stat50__num span {
+    font-size: 0.5em;
+    color: var(--wine-200);
+  }
+  .stat50 h2 {
+    margin-bottom: 1rem;
+  }
+  .stat50 p {
+    color: rgb(255 255 255 / 0.8);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .history__formula {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.4rem 1.2rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 1rem + 5vw, 5rem);
+    line-height: 1.1;
+  }
+  .history__formula i {
+    color: var(--wine-600);
+    font-style: normal;
+  }
+  .history__brand {
+    font-style: italic;
+    color: var(--wine-700);
+  }
+  .tl {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .tl li {
+    position: relative;
+    padding: 1.6rem 1.2rem 0 0;
+  }
+  .tl li::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .tl b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--wine-700);
+    margin-bottom: 0.3rem;
+  }
+  .tl span {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .more__card {
+    position: relative;
+    display: block;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    color: #fff;
+    text-decoration: none;
+  }
+  .more__card :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .more__card:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .more__card > span {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    gap: 0.2rem;
+    padding: 3.5rem 1.4rem 1.3rem;
+    background: linear-gradient(transparent, rgb(42 10 16 / 0.85));
+    font-size: 0.9rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .more__card b {
+    font-size: 1.2rem;
+    color: #fff;
+  }
+  .more__card :global(.icon) {
+    position: absolute;
+    right: 1.3rem;
+    bottom: 1.4rem;
+    width: 22px;
+    height: 22px;
+  }
+  .insure {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1.3rem 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--wine-50);
+  }
+  .insure > :global(.icon) {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    color: var(--wine-700);
+  }
+  .insure p {
+    margin: 0;
+  }
+  @media (max-width: 960px) {
+    .ahero,
+    .split,
+    .split--narrow,
+    .stat50 {
+      grid-template-columns: 1fr;
+    }
+    .ahero__img {
+      aspect-ratio: 4 / 3;
+    }
+    .ahero__stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .flow {
+      grid-template-columns: 1fr;
+    }
+    .flow__arrow {
+      transform: rotate(90deg);
+    }
+    .tl {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 2rem;
+    }
+    .more {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .ahero__stats {
+      position: static;
+      border-radius: 0;
+    }
+    .ahero__img {
+      aspect-ratio: auto;
+    }
+    .ahero__img :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+    .ahero__stats div {
+      background: var(--wine-950);
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+// Responsive WebP image from the generated variants (see tools/images.mjs).
+import { images } from '../lib/data';
+
+interface Props {
+  src: string; // base path, e.g. /img/doctors/kolos-andriy
+  alt: string;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  style?: string;
+  max?: number; // largest width to offer
+}
+const { src, alt, sizes = '100vw', class: cls, eager = false, style, max = 99999 } = Astro.props;
+const meta = images[src];
+const widths = (meta?.widths ?? []).filter((w) => w <= max);
+const list = widths.length ? widths : meta?.widths.slice(0, 1) ?? [];
+const srcset = list.map((w) => `${src}-${w}.webp ${w}w`).join(', ');
+const fallback = list.length ? `${src}-${list[list.length - 1]}.webp` : `${src}.webp`;
+---
+
+<img
+  src={fallback}
+  srcset={srcset || undefined}
+  sizes={srcset ? sizes : undefined}
+  width={meta?.w}
+  height={meta?.h}
+  alt={alt}
+  class={cls}
+  style={style}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+/>

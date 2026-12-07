@@ -1,0 +1,294 @@
+---
+import Icon from './Icon.astro';
+import { services, doctors } from '../lib/data';
+import { clinic, FORM_ENDPOINT } from '../config';
+
+interface Props {
+  id: string;
+  compact?: boolean;
+  service?: string;
+  doctor?: string;
+}
+const { id, compact = false, service = '', doctor = '' } = Astro.props;
+const docs = doctors.filter((d) => d.slug !== 'yacyshyn-volodymyr-lyubomyrovych');
+---
+
+<form
+  class:list={['bform', { 'bform--compact': compact }]}
+  data-booking-form
+  data-endpoint={FORM_ENDPOINT}
+  data-email={clinic.email}
+  novalidate
+>
+  <div class="bform__fields">
+    <div class="bform__row">
+      <div class="field">
+        <label for={`${id}-name`}>Ваше ім’я</label>
+        <input class="input" id={`${id}-name`} name="name" autocomplete="name" required placeholder="Як до вас звертатися" />
+        <span class="field-error" data-error-for="name"></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Телефон</label>
+        <input
+          class="input"
+          id={`${id}-phone`}
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          required
+          placeholder="+38 (0__) ___-__-__"
+          data-phone
+        />
+        <span class="field-error" data-error-for="phone"></span>
+      </div>
+    </div>
+    <div class="bform__row">
+      <div class="field">
+        <label for={`${id}-service`}>Напрям</label>
+        <select class="select" id={`${id}-service`} name="service" data-field-service>
+          <option value="">Консультація / не знаю</option>
+          {services.map((s) => <option value={s.name} selected={s.slug === service}>{s.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-doctor`}>Лікар <span class="muted">(необов’язково)</span></label>
+        <select class="select" id={`${id}-doctor`} name="doctor" data-field-doctor>
+          <option value="">Підбере адміністратор</option>
+          {docs.map((d) => <option value={d.name} selected={d.slug === doctor}>{d.short} — {d.title.toLowerCase()}</option>)}
+        </select>
+      </div>
+    </div>
+    <fieldset class="field bform__time">
+      <legend class="label">Зручний час для дзвінка</legend>
+      <div class="segmented">
+        {
+          ['Будь-коли', 'Зранку', 'Вдень', 'Ввечері'].map((t, i) => (
+            <label>
+              <input type="radio" name="time" value={t} checked={i === 0} />
+              <span>{t}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    {
+      !compact && (
+        <div class="field">
+          <label for={`${id}-comment`}>
+            Коментар <span class="muted">(необов’язково)</span>
+          </label>
+          <textarea
+            class="textarea"
+            id={`${id}-comment`}
+            name="comment"
+            rows="3"
+            placeholder="Що турбує, побажання щодо дати візиту"
+          />
+        </div>
+      )
+    }
+    <label class="checkbox">
+      <input type="checkbox" name="consent" required />
+      <span>Погоджуюся на обробку персональних даних для зв’язку щодо запису.</span>
+    </label>
+    <span class="field-error" data-error-for="consent"></span>
+    <button type="submit" class="btn btn--block bform__submit">
+      <span>Надіслати заявку</span>
+      <Icon name="arrow" />
+    </button>
+    <p class="bform__note">
+      <Icon name="shield" />
+      Адміністратор передзвонить у робочий час, уточнить деталі й підбере зручний час візиту.
+    </p>
+  </div>
+  <div class="bform__success" data-success hidden tabindex="-1">
+    <span class="bform__success-icon"><Icon name="check" /></span>
+    <h3>Дякуємо, заявку прийнято</h3>
+    <p data-success-text>Адміністратор зв’яжеться з вами найближчим часом. Якщо питання термінове — зателефонуйте нам.</p>
+    <a href={clinic.phones[1].href} class="btn btn--ghost"><Icon name="phone" />{clinic.phones[1].label}</a>
+  </div>
+</form>
+
+<style>
+  .bform {
+    position: relative;
+  }
+  .bform__fields {
+    display: grid;
+    gap: 1.05rem;
+  }
+  .bform__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 560px) {
+    .bform__row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .bform__time {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .bform__time legend {
+    margin-bottom: 0.45rem;
+    padding: 0;
+  }
+  .bform__submit {
+    margin-top: 0.2rem;
+  }
+  .bform__submit[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .bform__note {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .bform__note :global(.icon) {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--wine-700);
+  }
+  .bform__success {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 2rem 0.5rem;
+    text-align: center;
+  }
+  .bform__success[hidden] {
+    display: none;
+  }
+  .bform__success h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-2xl);
+  }
+  .bform__success p {
+    max-width: 40ch;
+    color: var(--muted);
+  }
+  .bform__success-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .bform__success-icon :global(.icon) {
+    width: 30px;
+    height: 30px;
+    stroke-width: 2.2;
+  }
+</style>
+
+<script>
+  function formatPhone(v: string) {
+    let d = v.replace(/\D/g, '');
+    if (d.startsWith('380')) d = d.slice(2);
+    else if (d.startsWith('38')) d = d.slice(2);
+    if (d && !d.startsWith('0')) d = '0' + d;
+    d = d.slice(0, 10);
+    let out = '+38';
+    if (d.length) out += ' (' + d.slice(0, 3);
+    if (d.length >= 3) out += ')';
+    if (d.length > 3) out += ' ' + d.slice(3, 6);
+    if (d.length > 6) out += '-' + d.slice(6, 8);
+    if (d.length > 8) out += '-' + d.slice(8, 10);
+    return out;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-booking-form]').forEach((form) => {
+    const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
+    phone.addEventListener('input', () => {
+      const pos = phone.value.length;
+      phone.value = formatPhone(phone.value);
+      if (pos >= phone.value.length) phone.setSelectionRange(phone.value.length, phone.value.length);
+    });
+    phone.addEventListener('focus', () => {
+      if (!phone.value) phone.value = '+38 (0';
+    });
+    phone.addEventListener('blur', () => {
+      if (phone.value.replace(/\D/g, '').length <= 3) phone.value = '';
+    });
+
+    const setError = (name: string, msg: string) => {
+      const el = form.querySelector(`[data-error-for="${name}"]`);
+      if (el) el.textContent = msg;
+      const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      let ok = true;
+      setError('name', '');
+      setError('phone', '');
+      setError('consent', '');
+      if (!data.name || data.name.trim().length < 2) {
+        setError('name', 'Вкажіть, будь ласка, ім’я');
+        ok = false;
+      }
+      if ((data.phone || '').replace(/\D/g, '').length < 12) {
+        setError('phone', 'Перевірте номер телефону');
+        ok = false;
+      }
+      if (!data.consent) {
+        setError('consent', 'Потрібна згода на обробку даних');
+        ok = false;
+      }
+      if (!ok) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.disabled = true;
+      const payload = { ...data, page: location.pathname, sentAt: new Date().toISOString() };
+      const endpoint = form.dataset.endpoint;
+      const success = form.querySelector<HTMLElement>('[data-success]')!;
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        } else {
+          const body = [
+            `Ім’я: ${data.name}`,
+            `Телефон: ${data.phone}`,
+            `Напрям: ${data.service || 'Консультація'}`,
+            `Лікар: ${data.doctor || '—'}`,
+            `Зручний час: ${data.time}`,
+            data.comment ? `Коментар: ${data.comment}` : '',
+          ]
+            .filter(Boolean)
+            .join('\n');
+          location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Запис на прийом — ' + data.name)}&body=${encodeURIComponent(body)}`;
+          success.querySelector('[data-success-text]')!.textContent =
+            'Ми підготували лист із вашою заявкою — надішліть його з поштової програми. Або просто зателефонуйте нам.';
+        }
+        form.querySelector<HTMLElement>('.bform__fields')!.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        setError('consent', 'Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

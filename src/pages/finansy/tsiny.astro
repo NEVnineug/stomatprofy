@@ -1,0 +1,355 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import Icon from '../../components/Icon.astro';
+import { services, serviceUrl } from '../../lib/data';
+import { clinic } from '../../config';
+
+const count = services.reduce(
+  (n, s) => n + s.prices.reduce((m, g) => m + g.items.reduce((k, i) => k + 1 + (i.children?.length ?? 0), 0), 0),
+  0,
+);
+---
+
+<Base
+  title="Ціни на стоматологічні послуги у Львові — прайс «Стоматпрофі»"
+  description={`Повний прайс клініки «Стоматпрофі»: ${count} позицій — імплантація, протезування, ендодонтія, ортодонтія, естетика, дитяча стоматологія. Пошук за назвою послуги, лікування за страховкою.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Ціни' }]} />
+      <span class="eyebrow">Фінанси</span>
+      <h1>Ціни на послуги</h1>
+      <p class="lead">
+        Ми не продаємо коронки, імплантати чи брекети — ми продаємо якісне лікування. Вартість залежить від складності
+        ситуації та ваших побажань, а методи й матеріали підбираємо відповідно до бюджету.
+      </p>
+    </div>
+  </section>
+
+  <div class="ptools" data-ptools>
+    <div class="container ptools__inner">
+      <label class="ptools__search">
+        <Icon name="search" />
+        <span class="sr-only">Пошук послуги</span>
+        <input type="search" placeholder="Пошук послуги: імплантат, коронка, відбілювання…" data-psearch autocomplete="off" />
+        <span class="ptools__count" data-pcount aria-live="polite"></span>
+      </label>
+      <div class="ptools__chips" role="group" aria-label="Напрям">
+        <button type="button" class="ptools__chip" aria-pressed="true" data-pcat="all">Усі</button>
+        {services.map((s) => <button type="button" class="ptools__chip" aria-pressed="false" data-pcat={s.slug}>{s.short}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="container pwrap">
+    <div class="pwrap__main">
+      {
+        services.map((s) => (
+          <section class="psec" id={s.slug} data-psec={s.slug}>
+            <div class="psec__head">
+              <span class="psec__icon">
+                <Icon name={s.icon} />
+              </span>
+              <h2>{s.name}</h2>
+              <a href={serviceUrl(s.slug)} class="link-arrow">
+                Про напрям <Icon name="arrow" />
+              </a>
+            </div>
+            <PriceTable groups={s.prices} id={`all-${s.slug}`} full toggle={false} caption={`Ціни — ${s.name}`} />
+          </section>
+        ))
+      }
+      <p class="pnone" data-pnone hidden>
+        За запитом нічого не знайдено. Спробуйте інше слово або <a href={clinic.phones[1].href}>зателефонуйте</a> — підкажемо.
+      </p>
+    </div>
+
+    <aside class="pwrap__aside">
+      <div class="pinfo">
+        <h2>Як формується вартість</h2>
+        <p>
+          Комплексне лікування включає діагностику, аналіз випадку командою лікарів і чіткий план із послідовними етапами.
+          Вартість залежить від обсягу роботи й часу, потрібного для повної реабілітації.
+        </p>
+        <ul>
+          <li><Icon name="check" />Точну ціну лікар назве після огляду</li>
+          <li><Icon name="check" />План лікування з вартістю кожного етапу</li>
+          <li><Icon name="check" />Частина цін залежить від курсу євро</li>
+        </ul>
+        <button type="button" class="btn btn--block" data-book>Записатися на консультацію</button>
+      </div>
+      <div class="pinfo pinfo--ins">
+        <Icon name="shield" />
+        <h2>Лікування за страховкою</h2>
+        <p>Співпрацюємо зі страховими компаніями за програмами добровільного медичного страхування:</p>
+        <ul class="pinfo__ins">
+          {clinic.insurers.map((i) => <li>«{i}»</li>)}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .ptools {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    padding: 0.9rem 0;
+    background: rgb(251 248 244 / 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .ptools__inner {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .ptools__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ptools__search > :global(.icon) {
+    position: absolute;
+    left: 1.1rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .ptools__search input {
+    width: 100%;
+    min-height: 54px;
+    padding: 0.8rem 8rem 0.8rem 3rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 1rem;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .ptools__search input:focus {
+    outline: none;
+    border-color: var(--wine-600);
+    box-shadow: 0 0 0 4px rgb(146 34 57 / 0.12);
+  }
+  .ptools__count {
+    position: absolute;
+    right: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .ptools__chips {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ptools__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .ptools__chip {
+    flex: none;
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ptools__chip[aria-pressed='true'] {
+    background: var(--wine-700);
+    border-color: var(--wine-700);
+    color: #fff;
+  }
+  .pwrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--section);
+  }
+  .psec {
+    scroll-margin-top: calc(var(--header-h) + 140px);
+  }
+  .psec + .psec {
+    margin-top: 2.6rem;
+  }
+  .psec__head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .psec__head h2 {
+    font-size: var(--fs-xl);
+  }
+  .psec__head .link-arrow {
+    margin-left: auto;
+    font-size: 0.9rem;
+  }
+  .psec__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--wine-50);
+    color: var(--wine-700);
+  }
+  .psec__icon :global(.icon) {
+    width: 26px;
+    height: 26px;
+  }
+  .pnone {
+    padding: 2rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    text-align: center;
+    color: var(--muted);
+  }
+  .pwrap__aside {
+    display: grid;
+    gap: 1rem;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 150px);
+  }
+  .pinfo {
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .pinfo h2 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: 0;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  .pinfo ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.9rem 0 1.2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .pinfo li {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .pinfo li :global(.icon) {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    color: var(--wine-700);
+  }
+  .pinfo--ins {
+    background: var(--wine-900);
+    border-color: var(--wine-900);
+    color: rgb(255 255 255 / 0.8);
+  }
+  .pinfo--ins h2 {
+    color: #fff;
+  }
+  .pinfo--ins > :global(.icon) {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.8rem;
+    color: var(--wine-200);
+  }
+  .pinfo__ins li {
+    font-weight: 600;
+    color: #fff;
+  }
+  @media (max-width: 1024px) {
+    .pwrap {
+      grid-template-columns: 1fr;
+    }
+    .pwrap__aside {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .pwrap__aside {
+      grid-template-columns: 1fr;
+    }
+    .ptools__search input {
+      padding-right: 1rem;
+    }
+    .ptools__count {
+      display: none;
+    }
+    .psec__head .link-arrow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-psearch]')!;
+  const countEl = document.querySelector<HTMLElement>('[data-pcount]')!;
+  const none = document.querySelector<HTMLElement>('[data-pnone]')!;
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-psec]')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-pcat]')];
+  let cat = 'all';
+
+  const norm = (s: string) => s.toLowerCase().replace(/[ʼ’']/g, '').trim();
+
+  function apply() {
+    const q = norm(input.value);
+    const words = q.split(/\s+/).filter(Boolean);
+    let total = 0;
+    secs.forEach((sec) => {
+      const inCat = cat === 'all' || sec.dataset.psec === cat;
+      let secHits = 0;
+      sec.querySelectorAll<HTMLElement>('[data-pgroup]').forEach((g) => {
+        let groupHits = 0;
+        g.querySelectorAll<HTMLElement>('tr[data-search]').forEach((tr) => {
+          const ok = inCat && words.every((w) => norm(tr.dataset.search!).includes(w));
+          if (ok) {
+            tr.removeAttribute('data-hidden');
+            groupHits++;
+          } else tr.setAttribute('data-hidden', '');
+        });
+        g.hidden = groupHits === 0;
+        secHits += groupHits;
+      });
+      sec.hidden = secHits === 0;
+      total += secHits;
+    });
+    none.hidden = total > 0;
+    countEl.textContent = q ? `Знайдено: ${total}` : '';
+  }
+
+  let t: number | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = window.setTimeout(apply, 120);
+  });
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      cat = c.dataset.pcat!;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      apply();
+      const target = cat === 'all' ? secs[0] : document.getElementById(cat);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }),
+  );
+  // Deep link: /finansy/tsiny/?q=імплантат
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) {
+    input.value = q;
+    apply();
+  }
+  // Deep link: /finansy/tsiny/#implantatsiia-kistkova-plastyka — show only that category.
+  const hash = decodeURIComponent(location.hash.slice(1));
+  chips.find((c) => c.dataset.pcat === hash)?.click();
+</script>

@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DoctorCard from '../../components/DoctorCard.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import { doctors, assistants } from '../../lib/data';
+
+const FILTERS = [
+  { id: 'all', label: 'Усі', test: () => true },
+  { id: 'surgery', label: 'Хірургія та імплантація', test: (r: string) => /хірург/i.test(r) },
+  { id: 'ortho', label: 'Ортопедія', test: (r: string) => /ортопед|технік/i.test(r) },
+  { id: 'orthodont', label: 'Ортодонтія', test: (r: string) => /ортодонт/i.test(r) },
+  { id: 'therapy', label: 'Терапія та ендодонтія', test: (r: string) => /терапевт|ендодонт/i.test(r) },
+  { id: 'kids', label: 'Дитяча', test: (r: string) => /дитяч/i.test(r) },
+  { id: 'hygiene', label: 'Гігієна', test: (r: string) => /гігієніст/i.test(r) },
+];
+const tagsOf = (role: string) => FILTERS.filter((f) => f.id !== 'all' && f.test(role)).map((f) => f.id);
+const teamLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: doctors.map((d, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/spetsialisty/${d.slug}/`, Astro.site).toString(),
+    name: d.name,
+  })),
+};
+---
+
+<Base
+  title="Лікарі-стоматологи клініки «Стоматпрофі», Львів"
+  description="Команда «Стоматпрофі»: хірурги, ортопеди, ортодонти, ендодонтисти, дитячий стоматолог, гігієніст і зубний технік. Доктор медичних наук у складі команди."
+  jsonLd={[teamLd]}
+>
+  <section class="page-hero">
+    <div class="container team-hero">
+      <div>
+        <Breadcrumbs items={[{ label: 'Лікарі' }]} />
+        <span class="eyebrow">Команда «Стоматпрофі»</span>
+        <h1>Професіонали, які <em>працюють разом</em></h1>
+        <p class="lead">
+          Кожен з нас знає свою справу — і розуміє можливості колег. Саме спільні зусилля дозволяють точно виявляти проблеми
+          й ефективно знаходити рішення навіть у найскладніших випадках.
+        </p>
+      </div>
+      <div class="team-hero__img">
+        <Img src="/img/hero/slide-4" alt="Команда клініки «Стоматпрофі»" eager sizes="(max-width: 960px) 100vw, 45vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Фільтр за спеціалізацією">
+        {
+          FILTERS.map((f, i) => (
+            <button type="button" class="filters__btn" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="grid grid--4 docs" data-docs>
+        {
+          doctors.map((d, i) => (
+            <div data-tags={tagsOf(d.role).join(' ')}>
+              <DoctorCard doctor={d} index={i} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="shift-note">
+        <Icon name="clock" />
+        Лікарі працюють у дві зміни — з 9:00 до 20:00 у будні. Адміністратор підбере зручний для вас час.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="asystenty">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Асистенти</span>
+        <h2>Люди, які допомагають лікарям <em>щодня</em></h2>
+        <p class="lead">Асистенти забезпечують стерильність, комфорт і злагоджену роботу на кожному етапі лікування.</p>
+      </div>
+      <div class="assist">
+        {
+          assistants.map((a, i) => (
+            <article class="assist__item" data-reveal style={`--d:${i * 0.05}s`}>
+              <Img src={a.photo} alt={a.name} sizes="120px" />
+              <div>
+                <h3>{a.name}</h3>
+                <p>{a.education}</p>
+                {a.since && <span class="chip">У клініці з {a.since} року</span>}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .team-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .team-hero__img {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--shadow);
+  }
+  .team-hero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 960px) {
+    .team-hero {
+      grid-template-columns: 1fr;
+    }
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filters__btn {
+    padding: 0.65rem 1.1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filters__btn:hover {
+    border-color: var(--line-2);
+  }
+  .filters__btn[aria-pressed='true'] {
+    border-color: var(--wine-700);
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .docs > div[hidden] {
+    display: none;
+  }
+  .shift-note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .shift-note :global(.icon) {
+    color: var(--wine-700);
+  }
+  .assist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .assist__item {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .assist__item :global(img) {
+    width: 96px;
+    height: 128px;
+    border-radius: var(--r);
+    object-fit: cover;
+    object-position: 50% 15%;
+    flex: none;
+  }
+  .assist__item h3 {
+    font-size: 1.02rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+  .assist__item p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-docs] > [data-tags]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.filter!;
+      items.forEach((it) => {
+        it.hidden = f !== 'all' && !it.dataset.tags!.split(' ').includes(f);
+        it.querySelector('[data-reveal]')?.classList.add('is-in');
+      });
+    }),
+  );
+</script>

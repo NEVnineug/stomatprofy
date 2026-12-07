@@ -1,0 +1,35 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const all = [{ label: 'Головна', href: '/' }, ...items];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.label,
+    item: it.href ? site + it.href : site + Astro.url.pathname,
+  })),
+};
+---
+
+<nav aria-label="Хлібні крихти">
+  <ol class="crumbs">
+    {
+      all.map((it, i) =>
+        it.href && i < all.length - 1 ? (
+          <li>
+            <a href={it.href}>{it.label}</a>
+          </li>
+        ) : (
+          <li aria-current="page">{it.label}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

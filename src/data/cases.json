@@ -1,0 +1,118 @@
+[
+ {
+  "id": "case4",
+  "title": "Комплексна імплантація верхньої щелепи",
+  "patient": "Жінка, 60 років",
+  "problem": "Відсутність зубів верхньої щелепи, необхідність відновлення цілісності зубного ряду та жувальної функції.",
+  "treatment": [
+   "Встановлення дентальних імплантатів Alpha Dent (Німеччина) на верхній щелепі",
+   "Одномоментне проведення хірургічного втручання",
+   "Лікування в умовах медикаментозного сну"
+  ],
+  "result": "Встановлено дентальні імплантати для подальшого відновлення втрачених зубів верхньої щелепи та повноцінної реабілітації зубного ряду.",
+  "duration": "",
+  "services": [
+   "implantatsiia-kistkova-plastyka"
+  ],
+  "doctors": [
+   "olekshii-petro-vasylovych"
+  ],
+  "pairs": [
+   {
+    "before": "/img/cases/case4-1-before",
+    "after": "/img/cases/case4-1-after"
+   }
+  ]
+ },
+ {
+  "id": "case3",
+  "title": "Реабілітація усмішки керамічними вінірами",
+  "patient": "Жінка, 30 років",
+  "problem": "Незадовільна естетика усмішки через невідповідність кольору та форми старих керамічних реставрацій.",
+  "treatment": [
+   "Заміна 4 керамічних реставрацій",
+   "Професійне відбілювання зубів",
+   "Встановлення 4 керамічних вінірів"
+  ],
+  "result": "Гармонійна природна усмішка, єдиний відтінок зубів та покращена естетика фронтальної ділянки.",
+  "duration": "",
+  "services": [
+   "estetychna-stomatolohiia",
+   "protezuvannia"
+  ],
+  "doctors": [
+   "truskaveckyy-ostap-mykolayovych"
+  ],
+  "pairs": [
+   {
+    "before": "/img/cases/case3-1-before",
+    "after": "/img/cases/case3-1-after"
+   },
+   {
+    "before": "/img/cases/case3-2-before",
+    "after": "/img/cases/case3-2-after"
+   }
+  ]
+ },
+ {
+  "id": "case2",
+  "title": "Реабілітація усмішки на імплантатах",
+  "patient": "Жінка, 52 роки",
+  "problem": "Порушення естетики усмішки та жувальної функції.",
+  "treatment": [
+   "Видалення безнадійних зубів",
+   "Встановлення 6 імплантатів",
+   "Протезування цирконієвими конструкціями на гвинтовій фіксації"
+  ],
+  "result": "Гармонійна усмішка, повноцінна жувальна функція та впевненість у собі.",
+  "duration": "4 місяці",
+  "services": [
+   "implantatsiia-kistkova-plastyka",
+   "protezuvannia"
+  ],
+  "doctors": [
+   "olekshii-petro-vasylovych",
+   "kononov-sviatoslav-anatoliiovych"
+  ],
+  "pairs": [
+   {
+    "before": "/img/cases/case2-1-before",
+    "after": "/img/cases/case2-1-after"
+   },
+   {
+    "before": "/img/cases/case2-2-before",
+    "after": "/img/cases/case2-2-after"
+   }
+  ]
+ },
+ {
+  "id": "case1",
+  "title": "Повне відновлення зубного ряду",
+  "patient": "Жінка, 56 років",
+  "problem": "Відсутність та руйнування зубів, порушення естетики та жувальної функції.",
+  "treatment": [
+   "Видалення зруйнованих зубів",
+   "Імплантація на обох щелепах",
+   "Встановлення цирконієвих протезів на гвинтовій фіксації"
+  ],
+  "result": "Відновлена естетика усмішки, жувальна функція та впевненість у собі.",
+  "duration": "4 місяці",
+  "services": [
+   "implantatsiia-kistkova-plastyka",
+   "protezuvannia"
+  ],
+  "doctors": [
+   "kononov-sviatoslav-anatoliiovych"
+  ],
+  "pairs": [
+   {
+    "before": "/img/cases/case1-1-before",
+    "after": "/img/cases/case1-1-after"
+   },
+   {
+    "before": "/img/cases/case1-2-before",
+    "after": "/img/cases/case1-2-after"
+   }
+  ]
+ }
+]

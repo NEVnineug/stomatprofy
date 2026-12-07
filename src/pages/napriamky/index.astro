@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { services, serviceUrl, serviceBySlug } from '../../lib/data';
+
+const helper = [
+  ['Болить зуб або реагує на холодне', 'endodontiia'],
+  ['Немає одного чи кількох зубів', 'implantatsiia-kistkova-plastyka'],
+  ['Зруйнований зуб, стара коронка', 'protezuvannia'],
+  ['Хочу світлішу, рівнішу усмішку', 'estetychna-stomatolohiia'],
+  ['Нерівні зуби, неправильний прикус', 'ortodontiia'],
+  ['Кровоточать ясна, рухаються зуби', 'parodontolohiia'],
+  ['Клацає щелепа, болить голова', 'hnatolohiia'],
+  ['Потрібен лікар для дитини', 'dytjacha-stomatologija'],
+].map(([t, slug]) => ({ t, s: serviceBySlug(slug) }));
+---
+
+<Base
+  title="Послуги стоматології у Львові — напрямки лікування"
+  description="Естетична та дитяча стоматологія, протезування, імплантація, ендодонтія під мікроскопом, ортодонтія, пародонтологія й гнатологія — у клініці «Стоматпрофі», Львів."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Послуги' }]} />
+      <span class="eyebrow">Напрямки лікування</span>
+      <h1>Вісім напрямків — <em>один план лікування</em></h1>
+      <p class="lead">
+        Стоматологія об’єднує широкий спектр методик. Тому для кожного клінічного випадку ми збираємо команду фахівців
+        саме тих напрямків, які потрібні, — так результат стає максимально прогнозованим.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="helper card" data-reveal>
+        <div class="helper__head">
+          <span class="helper__icon"><Icon name="search" /></span>
+          <div>
+            <h2>Що вас турбує?</h2>
+            <p class="muted">Оберіть ситуацію — підкажемо напрям. Остаточне рішення лікар ухвалить після огляду.</p>
+          </div>
+        </div>
+        <div class="helper__chips">
+          {
+            helper.map((h) => (
+              <a href={serviceUrl(h.s.slug)} class="helper__chip">
+                <Icon name={h.s.icon} />
+                <span>
+                  {h.t}
+                  <small>{h.s.name}</small>
+                </span>
+                <Icon name="arrow" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="grid grid--4 grid--svc">
+        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .helper {
+    padding: clamp(1.4rem, 1rem + 2vw, 2.4rem);
+    border-radius: var(--r-xl);
+  }
+  .helper__head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.6rem;
+  }
+  .helper__head h2 {
+    font-size: var(--fs-2xl);
+    margin-bottom: 0.3rem;
+  }
+  .helper__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    color: #fff;
+    flex: none;
+  }
+  .helper__chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+  }
+  .helper__chip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.2s;
+  }
+  .helper__chip:hover {
+    border-color: var(--wine-600);
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+  .helper__chip > :global(.icon:first-child) {
+    width: 26px;
+    height: 26px;
+    color: var(--wine-700);
+  }
+  .helper__chip > :global(.icon:last-child) {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    color: var(--muted-2);
+  }
+  .helper__chip span {
+    display: grid;
+  }
+  .helper__chip small {
+    margin-top: 0.15rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--wine-700);
+  }
+  @media (max-width: 1100px) {
+    .helper__chips {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .helper__chips {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

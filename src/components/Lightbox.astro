@@ -1,0 +1,182 @@
+---
+// One shared lightbox for all [data-lightbox] groups on the page.
+// Usage: <a href="big.webp" data-lightbox="group" data-caption="..."><img/></a>
+import Icon from './Icon.astro';
+---
+
+<dialog class="lb" data-lb aria-label="Перегляд зображення">
+  <figure class="lb__figure">
+    <img class="lb__img" alt="" data-lb-img />
+    <figcaption class="lb__caption" data-lb-caption></figcaption>
+  </figure>
+  <span class="lb__count" data-lb-count></span>
+  <button type="button" class="lb__btn lb__close" data-lb-close aria-label="Закрити"><Icon name="close" /></button>
+  <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label="Попереднє"><Icon name="arrow-left" /></button>
+  <button type="button" class="lb__btn lb__next" data-lb-next aria-label="Наступне"><Icon name="arrow" /></button>
+</dialog>
+
+<style>
+  .lb {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(20 10 12 / 0.94);
+    color: #fff;
+  }
+  .lb::backdrop {
+    background: transparent;
+  }
+  .lb[open] {
+    display: grid;
+    place-items: center;
+    animation: lb-in 0.25s ease;
+  }
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .lb__figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    max-width: calc(100vw - 9rem);
+  }
+  .lb__img {
+    max-width: 100%;
+    max-height: calc(100dvh - 8rem);
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+    object-fit: contain;
+    background: #2a2326;
+  }
+  .lb__caption {
+    font-size: 0.92rem;
+    color: rgb(255 255 255 / 0.75);
+    text-align: center;
+  }
+  .lb__count {
+    position: absolute;
+    top: 1.4rem;
+    left: 1.6rem;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .lb__btn:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  .lb__close {
+    top: 1rem;
+    right: 1rem;
+  }
+  .lb__prev {
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lb__next {
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  @media (max-width: 700px) {
+    .lb__figure {
+      max-width: calc(100vw - 1.5rem);
+    }
+    .lb__prev,
+    .lb__next {
+      top: auto;
+      bottom: 1.2rem;
+      transform: none;
+    }
+    .lb__prev {
+      left: calc(50% - 64px);
+    }
+    .lb__next {
+      right: calc(50% - 64px);
+    }
+    .lb__img {
+      max-height: calc(100dvh - 11rem);
+    }
+  }
+</style>
+
+<script>
+  const lb = document.querySelector<HTMLDialogElement>('[data-lb]')!;
+  const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = lb.querySelector<HTMLElement>('[data-lb-caption]')!;
+  const count = lb.querySelector<HTMLElement>('[data-lb-count]')!;
+  let items: HTMLAnchorElement[] = [];
+  let idx = 0;
+  let opener: HTMLElement | null = null;
+
+  function show(i: number) {
+    idx = (i + items.length) % items.length;
+    const a = items[idx];
+    img.src = a.href;
+    img.alt = a.querySelector('img')?.alt || a.dataset.caption || '';
+    cap.textContent = a.dataset.caption || '';
+    count.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
+    const single = items.length < 2;
+    lb.querySelector<HTMLElement>('[data-lb-prev]')!.hidden = single;
+    lb.querySelector<HTMLElement>('[data-lb-next]')!.hidden = single;
+    // preload neighbour
+    if (!single) new Image().src = items[(idx + 1) % items.length].href;
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
+    if (!a) return;
+    e.preventDefault();
+    const group = a.dataset.lightbox;
+    items = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${group}"]`)].filter(
+      (el) => el.offsetParent !== null,
+    );
+    opener = a;
+    show(items.indexOf(a));
+    lb.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  });
+  lb.querySelector('[data-lb-close]')!.addEventListener('click', () => lb.close());
+  lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(idx - 1));
+  lb.querySelector('[data-lb-next]')!.addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let x0: number | null = null;
+  lb.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  lb.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    opener?.focus();
+  });
+</script>

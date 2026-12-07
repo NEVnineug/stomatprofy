@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Img from '../components/Img.astro';
+import { gallery } from '../lib/data';
+const total = gallery.reduce((n, g) => n + g.images.length, 0);
+---
+
+<Base
+  title="Фотогалерея клініки: команда, кабінети, робочі моменти"
+  description="Фото клініки «Стоматпрофі» у Львові: команда й обладнання, імплантація, ендодонтія, ортодонтія, протезування, естетична та дитяча стоматологія."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Фотогалерея' }]} />
+      <span class="eyebrow">Фотогалерея</span>
+      <h1>Команда і <em>робочі моменти</em></h1>
+      <p class="lead">Кабінети, обладнання та люди «Стоматпрофі» — без постановки, у щоденній роботі.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="gtabs" role="group" aria-label="Категорії фото">
+        <button type="button" aria-pressed="true" data-gcat="all">Усі <span>{total}</span></button>
+        {
+          gallery.map((g) => (
+            <button type="button" aria-pressed="false" data-gcat={g.id} id={g.id}>
+              {g.title} <span>{g.images.length}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="gmasonry" data-ggrid>
+        {
+          gallery.flatMap((g) =>
+            g.images.map((im, i) => (
+              <a href={`${im}-1400.webp`} class="gmasonry__item" data-lightbox="gallery" data-caption={g.title} data-cat={g.id}>
+                <Img src={im} alt={`${g.title}: фото ${i + 1}`} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 25vw" max={480} />
+              </a>
+            )),
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.8rem;
+  }
+  .gtabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .gtabs button span {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .gtabs button[aria-pressed='true'] {
+    background: var(--wine-700);
+    border-color: var(--wine-700);
+    color: #fff;
+  }
+  .gtabs button[aria-pressed='true'] span {
+    color: rgb(255 255 255 / 0.7);
+  }
+  .gmasonry {
+    columns: 4 240px;
+    column-gap: 0.9rem;
+  }
+  .gmasonry__item {
+    display: block;
+    margin-bottom: 0.9rem;
+    border-radius: var(--r);
+    overflow: hidden;
+    break-inside: avoid;
+    background: var(--sand);
+  }
+  .gmasonry__item :global(img) {
+    width: 100%;
+    transition: transform 0.6s var(--ease);
+  }
+  .gmasonry__item:hover :global(img) {
+    transform: scale(1.04);
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-gcat]');
+  const items = document.querySelectorAll<HTMLElement>('[data-ggrid] [data-cat]');
+  const select = (cat: string) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gcat === cat)));
+    items.forEach((it) => (it.hidden = cat !== 'all' && it.dataset.cat !== cat));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => select(b.dataset.gcat!)));
+  const hash = location.hash.slice(1);
+  if (hash && document.querySelector(`[data-gcat="${hash}"]`)) select(hash);
+</script>

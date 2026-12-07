@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import { clinic } from '../config';
+---
+
+<Base
+  title="Контакти та графік роботи — Стоматпрофі, вул. Дорошенка, 31, Львів"
+  description="Стоматологічна клініка «Стоматпрофі»: м. Львів, вул. Дорошенка, 31. Тел. +38 (032) 261-37-39, +38 (099) 488-37-35. Пн–Пт 9:00–20:00, Сб 10:00–15:00. Запис онлайн."
+  footerCta={false}
+>
+  <section class="page-hero">
+    <div class="container khero">
+      <div>
+        <Breadcrumbs items={[{ label: 'Контакти' }]} />
+        <span class="eyebrow">Графік роботи та контакти</span>
+        <h1>Чекаємо на вас <em>на Дорошенка, 31</em></h1>
+        <p class="lead">Зателефонуйте, напишіть у месенджер або залиште заявку — адміністратор підбере зручний час.</p>
+        <div class="khero__quick">
+          <a href={clinic.phones[1].href} class="kq">
+            <Icon name="phone" />
+            <span><small>Мобільний</small>{clinic.phones[1].label}</span>
+          </a>
+          <a href={clinic.phones[0].href} class="kq">
+            <Icon name="phone" />
+            <span><small>Міський</small>{clinic.phones[0].label}</span>
+          </a>
+          <a href={clinic.messengers.viber} class="kq">
+            <Icon name="viber" />
+            <span><small>Viber</small>Написати</span>
+          </a>
+          <a href={clinic.messengers.telegram} target="_blank" rel="noopener" class="kq">
+            <Icon name="telegram" />
+            <span><small>Telegram</small>Написати</span>
+          </a>
+        </div>
+      </div>
+      <div class="khero__img">
+        <Img src="/img/gallery/komanda-05" alt="Рецепція клініки «Стоматпрофі»" eager sizes="(max-width: 960px) 100vw, 40vw" />
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock id="zapys" title="Онлайн-запис на прийом" />
+</Base>
+
+<style>
+  .khero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .khero__img {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow);
+  }
+  .khero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .khero__quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-top: 2rem;
+    max-width: 560px;
+  }
+  .kq {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 600;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .kq:hover {
+    border-color: var(--wine-600);
+    transform: translateY(-2px);
+  }
+  .kq :global(.icon) {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: var(--wine-50);
+    color: var(--wine-700);
+  }
+  .kq span {
+    display: grid;
+    line-height: 1.3;
+  }
+  .kq small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .khero {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .khero__quick {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

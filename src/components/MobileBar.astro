@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import { clinic } from '../config';
+---
+
+<div class="mbar" data-mbar>
+  <a href={clinic.phones[1].href} class="mbar__btn">
+    <Icon name="phone" />
+    <span>Подзвонити</span>
+  </a>
+  <a href={clinic.messengers.viber} class="mbar__btn">
+    <Icon name="viber" />
+    <span>Viber</span>
+  </a>
+  <a href={clinic.route} target="_blank" rel="noopener" class="mbar__btn">
+    <Icon name="route" />
+    <span>Маршрут</span>
+  </a>
+  <button type="button" class="mbar__btn mbar__btn--main" data-book>
+    <Icon name="calendar" />
+    <span>Записатися</span>
+  </button>
+</div>
+
+<style>
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    :global(:root) {
+      --mbar-h: 68px;
+    }
+    .mbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.5fr;
+      gap: 0.35rem;
+      padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom));
+      background: rgb(255 255 255 / 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      transform: translateY(110%);
+      transition: transform 0.35s var(--ease);
+    }
+    .mbar.is-visible {
+      transform: none;
+    }
+    .mbar__btn {
+      display: grid;
+      justify-items: center;
+      gap: 0.15rem;
+      padding: 0.4rem 0.2rem;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mbar__btn :global(.icon) {
+      width: 21px;
+      height: 21px;
+      color: var(--wine-700);
+    }
+    .mbar__btn--main {
+      background: var(--wine-700);
+      color: #fff;
+    }
+    .mbar__btn--main :global(.icon) {
+      color: #fff;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mbar]')!;
+  const onScroll = () => bar.classList.toggle('is-visible', window.scrollY > 320);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

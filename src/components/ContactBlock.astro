@@ -1,0 +1,197 @@
+---
+import Icon from './Icon.astro';
+import BookingForm from './BookingForm.astro';
+import OpenStatus from './OpenStatus.astro';
+import { clinic } from '../config';
+
+interface Props {
+  id?: string;
+  heading?: 'h1' | 'h2';
+  title?: string;
+}
+const { id = 'kontakty', heading = 'h2', title = 'Запишіться на консультацію' } = Astro.props;
+const H = heading;
+---
+
+<section class="section contact" id={id}>
+  <div class="container contact__grid">
+    <div class="contact__form card" data-reveal>
+      <span class="eyebrow">Запис на прийом</span>
+      <H class="contact__title">{title}</H>
+      <p class="muted contact__sub">Залиште контакти — адміністратор передзвонить, відповість на запитання й підбере зручний час.</p>
+      <BookingForm id={`${id}-form`} />
+    </div>
+
+    <div class="contact__info" data-reveal style="--d:.1s">
+      <div class="contact__map">
+        <iframe
+          src={clinic.mapEmbed}
+          title="Стоматпрофі на карті: вул. Дорошенка, 31, Львів"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <a href={clinic.route} target="_blank" rel="noopener" class="btn btn--sm contact__route"><Icon name="route" />Прокласти маршрут</a>
+      </div>
+      <ul class="contact__list">
+        <li>
+          <span class="contact__ic"><Icon name="pin" /></span>
+          <span>
+            <small>Адреса</small>
+            <b>{clinic.addressFull}</b>
+          </span>
+        </li>
+        <li>
+          <span class="contact__ic"><Icon name="phone" /></span>
+          <span>
+            <small>Телефони</small>
+            {clinic.phones.map((p) => <a href={p.href}><b>{p.label}</b></a>)}
+            <span class="contact__msg">
+              <a href={clinic.messengers.viber}><Icon name="viber" />Viber</a>
+              <a href={clinic.messengers.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+            </span>
+          </span>
+        </li>
+        <li>
+          <span class="contact__ic"><Icon name="clock" /></span>
+          <span>
+            <small>Графік роботи</small>
+            <span class="contact__hours">
+              {clinic.hours.map((h) => <><span>{h.days}</span><b>{h.time}</b></>)}
+            </span>
+            <span class="muted">Рентгенкабінет: {clinic.xrayHours}</span>
+            <span class="contact__status"><OpenStatus /></span>
+          </span>
+        </li>
+        <li>
+          <span class="contact__ic"><Icon name="mail" /></span>
+          <span>
+            <small>E-mail</small>
+            <a href={`mailto:${clinic.email}`}><b>{clinic.email}</b></a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--sand);
+  }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .contact__form {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.8rem);
+    border-radius: var(--r-xl);
+  }
+  .contact__title {
+    margin: 0.8rem 0 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-2xl);
+  }
+  .contact__sub {
+    margin-bottom: 1.6rem;
+  }
+  .contact__map {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: var(--sand-2);
+    box-shadow: var(--shadow-sm);
+  }
+  .contact__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: saturate(0.85);
+  }
+  .contact__route {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+  }
+  .contact__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem 1.4rem;
+    margin: 1.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 520px) {
+    .contact__list {
+      grid-template-columns: 1fr;
+    }
+  }
+  .contact__list li {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .contact__list li > span:last-child {
+    display: grid;
+    gap: 0.15rem;
+    align-content: start;
+    font-size: 0.95rem;
+  }
+  .contact__list small {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact__list a {
+    text-decoration: none;
+  }
+  .contact__list a:hover b {
+    color: var(--wine-700);
+  }
+  .contact__ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--wine-700);
+    flex: none;
+  }
+  .contact__hours {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.8rem;
+  }
+  .contact__msg {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.3rem;
+  }
+  .contact__msg a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--wine-700);
+  }
+  .contact__msg :global(.icon) {
+    width: 17px;
+    height: 17px;
+  }
+  .contact__status {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+</style>

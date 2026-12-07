@@ -1,0 +1,236 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { clinic, yearsOfWork } from '../config';
+import { services, serviceUrl, plural } from '../lib/data';
+const year = new Date().getFullYear();
+interface Props {
+  cta?: boolean;
+}
+const { cta = true } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="container">
+    {cta && (
+    <div class="footer__cta">
+      <div>
+        <h2>Перший крок — <em>консультація</em></h2>
+        <p>Огляд, діагностика й зрозумілий план лікування від команди, яка працює разом уже {yearsOfWork()} {plural(yearsOfWork(), 'рік', 'роки', 'років')}.</p>
+      </div>
+      <div class="footer__cta-actions">
+        <button type="button" class="btn btn--light" data-book>Записатися на прийом</button>
+        <a href={clinic.phones[1].href} class="btn btn--outline-light"><Icon name="phone" />{clinic.phones[1].label}</a>
+      </div>
+    </div>
+    )}
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <Logo light />
+        <p>Сучасна стоматологія у Львові з командним підходом до лікування. Працюємо з {clinic.founded} року.</p>
+        <div class="footer__social">
+          <a href={clinic.socials.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href={clinic.socials.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+          <a href={clinic.messengers.telegram} target="_blank" rel="noopener" aria-label="Telegram"><Icon name="telegram" /></a>
+          <a href={clinic.messengers.viber} aria-label="Viber"><Icon name="viber" /></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Послуги">
+        <h3>Послуги</h3>
+        <ul>
+          {services.map((s) => <li><a href={serviceUrl(s.slug)}>{s.name}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Клініка">
+        <h3>Клініка</h3>
+        <ul>
+          <li><a href="/spetsialisty/">Лікарі</a></li>
+          <li><a href="/spetsialisty/#asystenty">Асистенти</a></li>
+          <li><a href="/cases/">Результати лікування</a></li>
+          <li><a href="/finansy/tsiny/">Ціни</a></li>
+          <li><a href="/finansy/prohnoz/">Прогноз лікування</a></li>
+          <li><a href="/pro-kliniku/">Про клініку</a></li>
+          <li><a href="/photogallery/">Фотогалерея</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__contacts">
+        <h3>Контакти</h3>
+        <ul>
+          <li>
+            <Icon name="pin" />
+            <span>{clinic.addressFull}<br /><a href={clinic.route} target="_blank" rel="noopener">Прокласти маршрут</a></span>
+          </li>
+          <li>
+            <Icon name="phone" />
+            <span>{clinic.phones.map((p) => <><a href={p.href}>{p.label}</a><br /></>)}</span>
+          </li>
+          <li>
+            <Icon name="mail" />
+            <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+          </li>
+          <li>
+            <Icon name="clock" />
+            <span class="footer__hours">
+              {clinic.hours.map((h) => <span><b>{h.days}</b> {h.time}</span>)}
+              <span class="footer__xray">Рентгенкабінет: {clinic.xrayHours}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {clinic.founded}–{year} {clinic.legal}</span>
+      <span>Ціни на сайті орієнтовні й можуть змінюватися відповідно до курсу євро.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--wine-950);
+    color: rgb(255 255 255 / 0.72);
+    padding: clamp(3rem, 2rem + 4vw, 5rem) 0 calc(2rem + var(--mbar-h, 0px));
+    font-size: 0.94rem;
+  }
+  .footer a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer a:hover {
+    color: #fff;
+  }
+  .footer__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.8rem, 1rem + 3vw, 3rem);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgb(255 255 255 / 0.12), transparent 60%),
+      linear-gradient(120deg, var(--wine-700), var(--wine-800));
+    color: #fff;
+  }
+  .footer__cta h2 {
+    font-size: var(--fs-2xl);
+  }
+  .footer__cta h2 em {
+    color: var(--wine-100);
+  }
+  .footer__cta p {
+    margin-top: 0.6rem;
+    max-width: 52ch;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .footer__cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 0.9fr 1.3fr;
+    gap: 2.5rem;
+    padding: clamp(3rem, 2rem + 3vw, 4.5rem) 0 3rem;
+  }
+  .footer__grid:first-child {
+    padding-top: 0;
+  }
+  .footer__brand p {
+    margin: 1.2rem 0 1.4rem;
+    max-width: 34ch;
+  }
+  .footer__social {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .footer__social a:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .footer__social :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  .footer__col h3 {
+    margin-bottom: 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .footer__col ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer__contacts li {
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.55;
+  }
+  .footer__contacts :global(.icon) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--wine-200);
+  }
+  .footer__contacts a {
+    color: #fff;
+  }
+  .footer__hours {
+    display: grid;
+  }
+  .footer__hours b {
+    display: inline-block;
+    min-width: 3.4rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .footer__xray {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.45);
+  }
+  @media (max-width: 1024px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .footer__cta-actions,
+    .footer__cta-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

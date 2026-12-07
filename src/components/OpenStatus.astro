@@ -1,0 +1,85 @@
+---
+// Live "open now" badge, computed in the browser in Europe/Kyiv time.
+import { clinic } from '../config';
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<span class:list={['open-status', cls]} data-open-status data-schedule={JSON.stringify(clinic.schedule)}>
+  <span class="open-status__dot" aria-hidden="true"></span>
+  <span class="open-status__text">Пн–Пт 9:00–20:00, Сб 10:00–15:00</span>
+</span>
+
+<style>
+  .open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: inherit;
+  }
+  .open-status__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted-2);
+    flex: none;
+  }
+  .open-status[data-state='open'] .open-status__dot {
+    background: #2fb36d;
+    box-shadow: 0 0 0 4px rgb(47 179 109 / 0.18);
+    animation: pulse 2.4s infinite;
+  }
+  .open-status[data-state='closed'] .open-status__dot {
+    background: #d39b2a;
+  }
+  @keyframes pulse {
+    50% {
+      box-shadow: 0 0 0 7px rgb(47 179 109 / 0.05);
+    }
+  }
+</style>
+
+<script>
+  const DAYS = ['у неділю', 'у понеділок', 'у вівторок', 'у середу', 'у четвер', 'у пʼятницю', 'у суботу'];
+  function kyivNow() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Kyiv',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    return { day: wd, mins: Number(get('hour')) * 60 + Number(get('minute')) };
+  }
+  function update() {
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+      const sched = JSON.parse(el.dataset.schedule || '{}') as Record<string, [number, number]>;
+      const { day, mins } = kyivNow();
+      const today = sched[day];
+      const text = el.querySelector('.open-status__text')!;
+      if (today && mins >= today[0] * 60 && mins < today[1] * 60) {
+        el.dataset.state = 'open';
+        text.textContent = `Відчинено до ${today[1]}:00`;
+        return;
+      }
+      el.dataset.state = 'closed';
+      if (today && mins < today[0] * 60) {
+        text.textContent = `Зачинено · відкриємо сьогодні о ${today[0]}:00`;
+        return;
+      }
+      for (let i = 1; i <= 7; i++) {
+        const d = (day + i) % 7;
+        if (sched[d]) {
+          text.textContent = `Зачинено · відкриємо ${i === 1 ? 'завтра' : DAYS[d]} о ${sched[d][0]}:00`;
+          return;
+        }
+      }
+    });
+  }
+  update();
+  setInterval(update, 60_000);
+</script>

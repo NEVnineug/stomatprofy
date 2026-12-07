@@ -1,0 +1,730 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import DoctorCard from '../../components/DoctorCard.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { services, doctorBySlug, caseById, gallery, formatPrice, type Service } from '../../lib/data';
+import { clinic } from '../../config';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service: s } = Astro.props as { service: Service };
+const docs = s.doctors.map(doctorBySlug);
+const relCases = s.cases.map(caseById);
+const gal = gallery.find((g) => g.id === s.gallery);
+const others = services.filter((o) => o.slug !== s.slug);
+const site = Astro.site!.toString().replace(/\/$/, '');
+
+const toc = [
+  { id: 'pro', label: 'Про лікування' },
+  { id: 'koly', label: 'Коли звертатися' },
+  { id: 'price', label: 'Ціни' },
+  ...(docs.length ? [{ id: 'likari', label: 'Лікарі' }] : []),
+  ...(relCases.length ? [{ id: 'keisy', label: 'Результати' }] : []),
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: s.h1,
+  about: { '@type': 'MedicalSpecialty', name: s.name },
+  url: `${site}/napriamky/${s.slug}/`,
+  provider: { '@id': `${site}/#clinic` },
+  offers: s.prices
+    .flatMap((g) => g.items)
+    .filter((i) => i.main && /^\d+$/.test(i.price))
+    .slice(0, 12)
+    .map((i) => ({ '@type': 'Offer', name: i.name, price: i.price, priceCurrency: 'UAH' })),
+};
+---
+
+<Base title={s.seoTitle} description={`${s.lead} ${s.name} у Львові — ціни, лікарі, результати лікування в клініці «Стоматпрофі».`} image={`${s.image}-${640}.webp`} jsonLd={[ld]}>
+  <section class="shero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Послуги', href: '/napriamky/' }, { label: s.name }]} />
+      <div class="shero__grid">
+        <div class="shero__text">
+          <span class="shero__kicker"><Icon name={s.icon} />{s.name}</span>
+          <h1>{s.h1}</h1>
+          <p class="lead">{s.lead}</p>
+          <div class="shero__actions">
+            <button type="button" class="btn" data-book data-service={s.name}><Icon name="calendar" />Записатися на консультацію</button>
+            <a href="#price" class="btn btn--ghost">Ціни на послуги</a>
+          </div>
+        </div>
+        <div class="shero__media">
+          <Img src={s.image} alt={s.name} eager sizes="(max-width: 960px) 100vw, 45vw" />
+          <div class="shero__price">
+            <span>{s.priceFrom.label}</span>
+            <b>{formatPrice(s.priceFrom.value)}&nbsp;грн</b>
+          </div>
+        </div>
+      </div>
+      <ul class="shero__facts">
+        {
+          s.facts.map((f) => (
+            <li>
+              <b>{f.value}</b>
+              <span>{f.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="Розділи сторінки">
+    <div class="container subnav__inner">
+      {toc.map((t) => <a href={`#${t.id}`} data-spy={t.id}>{t.label}</a>)}
+      <button type="button" class="btn btn--sm subnav__cta" data-book data-service={s.name}>Записатися</button>
+    </div>
+  </nav>
+
+  <div class="container sbody">
+    <article class="sbody__main">
+      <section id="pro" class="prose">
+        {
+          s.sections.map((sec, i) => (
+            <>
+              <h2>{sec.title}</h2>
+              {sec.kind === 'text' && sec.paragraphs.map((p, j) => <p class:list={{ 'prose__first': i === 0 && j === 0 }} set:html={p} />)}
+              {sec.kind === 'cards' && (
+                <div class="pcards">
+                  {sec.items.map((c) => (
+                    <div class="pcard">
+                      <h3>{c.title}</h3>
+                      <p set:html={c.text} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {sec.kind === 'steps' && (
+                <ol class="psteps">
+                  {sec.items.map((c, k) => (
+                    <li>
+                      <span class="psteps__n">{String(k + 1).padStart(2, '0')}</span>
+                      <div>
+                        {c.title && <h3>{c.title}</h3>}
+                        <p set:html={c.text} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </>
+          ))
+        }
+        {
+          s.quote && (
+            <blockquote class="pquote">
+              <Icon name="quote" />
+              <p set:html={s.quote} />
+            </blockquote>
+          )
+        }
+      </section>
+
+      <section id="koly" class="koly">
+        <h2>Коли варто звернутися</h2>
+        <ul>
+          {s.symptoms.map((t) => <li><Icon name="check-circle" />{t}</li>)}
+        </ul>
+        <p class="muted">Не впевнені, до якого лікаря записатися? Адміністратор підбере фахівця за вашим запитом.</p>
+      </section>
+    </article>
+
+    <aside class="sbody__aside">
+      <div class="side-card">
+        <span class="eyebrow eyebrow--plain">Консультація</span>
+        <p class="side-card__price"><small>{s.priceFrom.label}</small>{formatPrice(s.priceFrom.value)}&nbsp;грн</p>
+        <button type="button" class="btn btn--block" data-book data-service={s.name}>Записатися</button>
+        <a href={clinic.phones[1].href} class="btn btn--ghost btn--block"><Icon name="phone" />{clinic.phones[1].label}</a>
+        <ul class="side-card__list">
+          <li><Icon name="check" />План лікування з етапами й вартістю</li>
+          <li><Icon name="check" />Діагностика на місці</li>
+          <li><Icon name="check" />Лікування за страховкою (ДМС)</li>
+        </ul>
+      </div>
+      {
+        docs.length > 0 && (
+          <div class="side-docs">
+            <span class="eyebrow eyebrow--plain">Лікарі напрямку</span>
+            {docs.map((d) => (
+              <a href={`/spetsialisty/${d.slug}/`} class="side-doc">
+                {d.photo ? <Img src={d.photo} alt="" sizes="48px" max={480} /> : <span class="side-doc__ph"><Icon name="crown" /></span>}
+                <span>
+                  <b>{d.short}</b>
+                  <small>{d.title}</small>
+                </span>
+                <Icon name="chevron-right" />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </aside>
+  </div>
+
+  <section class="section section--sand" id="price-wrap">
+    <div class="container">
+      <div class="section-head section-head--row" id="price">
+        <div>
+          <span class="eyebrow">Вартість</span>
+          <h2>Ціни: {s.name.toLowerCase()}</h2>
+          <p class="muted">Ціни в гривнях. Частина цін може коливатися відповідно до курсу євро. Точну вартість лікар назве після огляду.</p>
+        </div>
+        <a href="/finansy/tsiny/" class="link-arrow">Усі ціни клініки <Icon name="arrow" /></a>
+      </div>
+      <PriceTable groups={s.prices} id={`pt-${s.slug}`} caption={`Ціни — ${s.name}`} />
+    </div>
+  </section>
+
+  {
+    docs.length > 0 && (
+      <section class="section" id="likari">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Команда напрямку</span>
+            <h2>Лікарі, які вас лікуватимуть</h2>
+          </div>
+          <div class="grid grid--4">
+            {docs.map((d, i) => (
+              <DoctorCard doctor={d} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    relCases.length > 0 && (
+      <section class="section section--white" id="keisy">
+        <div class="container">
+          <div class="section-head section-head--row">
+            <div>
+              <span class="eyebrow">Клінічні випадки</span>
+              <h2>Результати лікування</h2>
+            </div>
+            <a href="/cases/" class="link-arrow">Усі кейси <Icon name="arrow" /></a>
+          </div>
+          <div class="cases-stack">
+            {relCases.map((c) => (
+              <CaseCard item={c} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    gal && gal.images.length > 0 && (
+      <section class="section section--tight">
+        <div class="container">
+          <div class="section-head section-head--row">
+            <div>
+              <span class="eyebrow">Фото</span>
+              <h2>Як це виглядає в клініці</h2>
+            </div>
+            <a href={`/photogallery/#${gal.id}`} class="link-arrow">Уся галерея <Icon name="arrow" /></a>
+          </div>
+          <div class="sgal">
+            {gal.images.slice(0, 6).map((im, i) => (
+              <a href={`${im}-1400.webp`} data-lightbox={`g-${s.slug}`} data-caption={`${s.name} — фото ${i + 1}`} class="sgal__item">
+                <Img src={im} alt={`${s.name}: фото з клініки`} sizes="(max-width: 700px) 50vw, 33vw" max={800} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Інші напрямки</span>
+        <h2>Комплексне лікування —&nbsp;в&nbsp;одній клініці</h2>
+      </div>
+      <div class="grid grid--4 grid--svc">
+        {others.map((o, i) => <ServiceCard service={o} index={i} variant="compact" />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .shero {
+    padding: clamp(1.6rem, 1rem + 2vw, 2.6rem) 0 clamp(2rem, 1rem + 3vw, 3.5rem);
+    background:
+      radial-gradient(1000px 420px at 90% 0%, var(--wine-50), transparent 70%),
+      var(--paper);
+  }
+  .shero__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .shero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wine-800);
+  }
+  .shero__kicker :global(.icon) {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .shero h1 {
+    margin: 1.2rem 0 1.1rem;
+    font-size: var(--fs-3xl);
+  }
+  .shero .lead {
+    max-width: 54ch;
+  }
+  .shero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+  .shero__media {
+    position: relative;
+  }
+  .shero__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow);
+  }
+  .shero__price {
+    position: absolute;
+    left: -1.2rem;
+    bottom: 1.4rem;
+    display: grid;
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--r);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    line-height: 1.3;
+  }
+  .shero__price span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .shero__price b {
+    font-size: 1.25rem;
+    color: var(--wine-700);
+  }
+  .shero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: clamp(2rem, 1rem + 2vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shero__facts li {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .shero__facts b {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: var(--wine-700);
+    line-height: 1.15;
+  }
+  .shero__facts span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .shero__grid {
+      grid-template-columns: 1fr;
+    }
+    .shero__price {
+      left: 1rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .shero__facts {
+      grid-template-columns: 1fr;
+    }
+    .shero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  /* sticky sub-navigation */
+  .subnav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(12px);
+    border-block: 1px solid var(--line);
+  }
+  .subnav__inner {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 58px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav__inner::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav a {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .subnav a:hover {
+    background: var(--sand);
+  }
+  .subnav a.is-active {
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .subnav__cta {
+    margin-left: auto;
+    flex: none;
+  }
+  @media (max-width: 760px) {
+    .subnav__cta {
+      display: none;
+    }
+  }
+
+  /* body */
+  .sbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .sbody__main {
+    max-width: 760px;
+  }
+  .prose :global(.prose__first)::first-letter {
+    float: left;
+    margin: 0.35rem 0.6rem 0 0;
+    font-family: var(--font-display);
+    font-size: 4.2rem;
+    line-height: 0.85;
+    color: var(--wine-700);
+  }
+  .pcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.4rem 0 0.5rem;
+  }
+  .pcard {
+    padding: 1.4rem;
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .pcard h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    color: var(--wine-800);
+  }
+  .pcard p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .psteps {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.4rem 0 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .psteps li {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .psteps__n {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--wine-200);
+    flex: none;
+    width: 2.2rem;
+  }
+  .psteps h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+  .psteps p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .pquote {
+    position: relative;
+    margin: 2.6rem 0 0;
+    padding: 1.8rem 2rem 1.8rem 4.4rem;
+    border-radius: var(--r-lg);
+    background: var(--wine-50);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.45;
+    color: var(--wine-900);
+  }
+  .pquote :global(.icon) {
+    position: absolute;
+    left: 1.4rem;
+    top: 1.7rem;
+    width: 32px;
+    height: 32px;
+    color: var(--wine-600);
+  }
+  .koly {
+    margin-top: 3.5rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+    border-radius: var(--r-xl);
+    background: var(--sand);
+  }
+  .koly h2 {
+    font-size: var(--fs-2xl);
+    margin-bottom: 1.3rem;
+  }
+  .koly ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .koly li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.95rem 1rem;
+    border-radius: var(--r);
+    background: var(--white);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .koly li :global(.icon) {
+    color: var(--wine-700);
+    margin-top: 1px;
+  }
+  .koly p {
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .koly ul {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sbody__aside {
+    display: grid;
+    gap: 1.2rem;
+    align-content: start;
+    position: sticky;
+    top: calc(var(--header-h) + 80px);
+    align-self: start;
+  }
+  .side-card {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.6rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .side-card__price {
+    display: grid;
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .side-card__price small {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .side-card__list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.6rem 0 0;
+    padding: 0.9rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+  .side-card__list li {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .side-card__list :global(.icon) {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    color: var(--wine-700);
+  }
+  .side-docs {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.3rem 1rem 1rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .side-docs .eyebrow {
+    padding: 0 0.5rem 0.4rem;
+  }
+  .side-doc {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .side-doc:hover {
+    background: var(--sand);
+  }
+  .side-doc :global(img),
+  .side-doc__ph {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: 50% 22%;
+    flex: none;
+  }
+  .side-doc__ph {
+    display: grid;
+    place-items: center;
+    background: var(--sand);
+    color: var(--wine-600);
+  }
+  .side-doc span {
+    display: grid;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .side-doc b {
+    font-size: 0.93rem;
+  }
+  .side-doc small {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .side-doc > :global(.icon:last-child) {
+    width: 16px;
+    color: var(--muted-2);
+  }
+  @media (max-width: 1024px) {
+    .sbody {
+      grid-template-columns: 1fr;
+    }
+    .sbody__aside {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .sbody__aside {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cases-stack {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .sgal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+  }
+  .sgal__item {
+    border-radius: var(--r);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--sand);
+  }
+  .sgal__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .sgal__item:hover :global(img) {
+    transform: scale(1.05);
+  }
+  @media (max-width: 700px) {
+    .sgal {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Highlight the current section in the sticky sub-nav.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+  const targets = links.map((l) => document.getElementById(l.dataset.spy!)).filter(Boolean) as HTMLElement[];
+  const onScroll = () => {
+    const y = window.scrollY + window.innerHeight * 0.3;
+    let current = targets[0]?.id;
+    for (const t of targets) if (t.getBoundingClientRect().top + window.scrollY <= y) current = t.id;
+    links.forEach((l) => {
+      const on = l.dataset.spy === current;
+      l.classList.toggle('is-active', on);
+      if (on && l.parentElement) {
+        const p = l.parentElement;
+        const left = l.offsetLeft - p.clientWidth / 2 + l.clientWidth / 2;
+        if (Math.abs(p.scrollLeft - left) > 40) p.scrollTo({ left, behavior: 'smooth' });
+      }
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

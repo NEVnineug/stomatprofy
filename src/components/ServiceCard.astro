@@ -1,0 +1,194 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import type { Service } from '../lib/data';
+import { serviceUrl, formatPrice } from '../lib/data';
+
+interface Props {
+  service: Service;
+  index?: number;
+  variant?: 'image' | 'compact';
+}
+const { service: s, index = 0, variant = 'image' } = Astro.props;
+---
+
+<a href={serviceUrl(s.slug)} class:list={['scard', `scard--${variant}`]} data-reveal style={`--d:${(index % 4) * 0.06}s`}>
+  {
+    variant === 'image' && (
+      <div class="scard__media">
+        <Img src={s.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" max={640} />
+        <span class="scard__icon">
+          <Icon name={s.icon} />
+        </span>
+      </div>
+    )
+  }
+  <div class="scard__body">
+    {variant === 'compact' && <span class="scard__icon scard__icon--inline"><Icon name={s.icon} /></span>}
+    <h3 class="scard__title">{s.name}</h3>
+    <p class="scard__text">{s.card}</p>
+    <div class="scard__foot">
+      <span class="scard__price">
+        <span>{s.priceFrom.label}</span>
+        <b>{formatPrice(s.priceFrom.value)}&nbsp;грн</b>
+      </span>
+      <span class="scard__arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .scard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      border-color 0.4s;
+  }
+  .scard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--line-2);
+  }
+  .scard__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--sand);
+  }
+  .scard__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .scard:hover .scard__media :global(img) {
+    transform: scale(1.05);
+  }
+  .scard__icon {
+    position: absolute;
+    left: 1rem;
+    bottom: -22px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--wine-700);
+    box-shadow: var(--shadow-sm);
+    z-index: 1;
+  }
+  .scard__icon :global(.icon) {
+    width: 26px;
+    height: 26px;
+  }
+  .scard__icon--inline {
+    position: static;
+    margin-bottom: 1.1rem;
+    background: var(--wine-50);
+    box-shadow: none;
+  }
+  .scard__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 2rem 1.25rem 1.25rem;
+  }
+  .scard--compact .scard__body {
+    padding-top: 1.4rem;
+  }
+  .scard__title {
+    font-size: 1.2rem;
+  }
+  .scard__text {
+    margin: 0.55rem 0 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .scard__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line-2);
+  }
+  .scard__price {
+    display: grid;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .scard__price b {
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+  .scard__arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--wine-700);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      transform 0.3s var(--ease);
+    flex: none;
+  }
+  .scard__price b {
+    white-space: nowrap;
+  }
+  /* Phones: a horizontal row — thumbnail, name, price — so 8 services fit in a couple of screens. */
+  @media (max-width: 640px) {
+    .scard--image {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+    }
+    .scard--image .scard__media {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .scard--image .scard__icon {
+      display: none;
+    }
+    .scard--image .scard__body {
+      padding: 1rem 1rem 0.9rem;
+    }
+    .scard--image .scard__title {
+      font-size: 1.08rem;
+    }
+    .scard__text {
+      margin: 0.35rem 0 0.8rem;
+      font-size: 0.86rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .scard__foot {
+      padding-top: 0.7rem;
+    }
+    .scard__arrow {
+      width: 34px;
+      height: 34px;
+    }
+  }
+  .scard:hover .scard__arrow {
+    background: var(--wine-700);
+    color: #fff;
+    transform: rotate(45deg);
+  }
+</style>

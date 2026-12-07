@@ -1,0 +1,578 @@
+[
+ {
+  "slug": "olekshii-petro-vasylovych",
+  "name": "Олекшій Петро Васильович",
+  "short": "Олекшій Петро",
+  "role": "Стоматолог-хірург, доктор медичних наук",
+  "title": "Хірург, доктор медичних наук",
+  "since": 1994,
+  "badges": [
+   "Доктор медичних наук",
+   "Співзасновник клініки"
+  ],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "1992 р.",
+    "text": "Закінчив Львівський національний медичний університет імені Данила Галицького."
+   },
+   {
+    "when": "1992–1993 рр.",
+    "text": "Проходив інтернатуру в Тернопільській обласній стоматологічній поліклініці."
+   },
+   {
+    "when": "З 1994 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі» (м. Львів) та є її співзасновником."
+   },
+   {
+    "when": "2018 р.",
+    "text": "Захист дисертації, присвоєння наукового ступеня кандидата медичних наук."
+   },
+   {
+    "when": "2025 р.",
+    "text": "Захист дисертації, присвоєння наукового ступеня доктора медичних наук."
+   }
+  ],
+  "quote": "Стоматологія — це не лише про зуби. Це про якість життя, впевненість у собі та мистецтво відновлення гармонії посмішки. Кожен пацієнт — це окрема історія, яку ми пишемо разом, з точністю, турботою та науковим підходом.",
+  "photo": "/img/doctors/olekshii-petro-vasylovych",
+  "certificates": [
+   "/img/certificates/olekshii-petro-vasylovych-01",
+   "/img/certificates/olekshii-petro-vasylovych-02",
+   "/img/certificates/olekshii-petro-vasylovych-03",
+   "/img/certificates/olekshii-petro-vasylovych-04",
+   "/img/certificates/olekshii-petro-vasylovych-05",
+   "/img/certificates/olekshii-petro-vasylovych-06",
+   "/img/certificates/olekshii-petro-vasylovych-07",
+   "/img/certificates/olekshii-petro-vasylovych-08",
+   "/img/certificates/olekshii-petro-vasylovych-09",
+   "/img/certificates/olekshii-petro-vasylovych-10",
+   "/img/certificates/olekshii-petro-vasylovych-11",
+   "/img/certificates/olekshii-petro-vasylovych-12",
+   "/img/certificates/olekshii-petro-vasylovych-13",
+   "/img/certificates/olekshii-petro-vasylovych-14",
+   "/img/certificates/olekshii-petro-vasylovych-15",
+   "/img/certificates/olekshii-petro-vasylovych-16",
+   "/img/certificates/olekshii-petro-vasylovych-17",
+   "/img/certificates/olekshii-petro-vasylovych-18",
+   "/img/certificates/olekshii-petro-vasylovych-19",
+   "/img/certificates/olekshii-petro-vasylovych-20",
+   "/img/certificates/olekshii-petro-vasylovych-21",
+   "/img/certificates/olekshii-petro-vasylovych-22",
+   "/img/certificates/olekshii-petro-vasylovych-23",
+   "/img/certificates/olekshii-petro-vasylovych-24",
+   "/img/certificates/olekshii-petro-vasylovych-25",
+   "/img/certificates/olekshii-petro-vasylovych-26",
+   "/img/certificates/olekshii-petro-vasylovych-27",
+   "/img/certificates/olekshii-petro-vasylovych-28",
+   "/img/certificates/olekshii-petro-vasylovych-29",
+   "/img/certificates/olekshii-petro-vasylovych-30"
+  ],
+  "services": [
+   "implantatsiia-kistkova-plastyka",
+   "parodontolohiia"
+  ],
+  "cases": [
+   "case4",
+   "case2"
+  ]
+ },
+ {
+  "slug": "olekshii-nataliia-petrivna",
+  "name": "Олекшій Наталія Петрівна",
+  "short": "Олекшій Наталія",
+  "role": "Стоматолог-ортодонт",
+  "title": "Ортодонт",
+  "since": 2022,
+  "badges": [],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "2021 р.",
+    "text": "Закінчила Львівський національний медичний університет імені Данила Галицького."
+   },
+   {
+    "when": "2021–2023 рр.",
+    "text": "Проходила інтернатуру на базі стоматологічної клініки «Стоматпрофі»."
+   },
+   {
+    "when": "З 2022 р.",
+    "text": "Працює у клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Кожна посмішка — це результат точного плану, терпіння та турботи. Ортодонтія — це шлях до гармонії, який ми проходимо разом з пацієнтом.",
+  "photo": "/img/doctors/olekshii-nataliia-petrivna",
+  "certificates": [
+   "/img/certificates/olekshii-nataliia-petrivna-01",
+   "/img/certificates/olekshii-nataliia-petrivna-02",
+   "/img/certificates/olekshii-nataliia-petrivna-03",
+   "/img/certificates/olekshii-nataliia-petrivna-04",
+   "/img/certificates/olekshii-nataliia-petrivna-05",
+   "/img/certificates/olekshii-nataliia-petrivna-06",
+   "/img/certificates/olekshii-nataliia-petrivna-07",
+   "/img/certificates/olekshii-nataliia-petrivna-08",
+   "/img/certificates/olekshii-nataliia-petrivna-09",
+   "/img/certificates/olekshii-nataliia-petrivna-10",
+   "/img/certificates/olekshii-nataliia-petrivna-11"
+  ],
+  "services": [
+   "ortodontiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "prokopiak-taisiia-ivanivna",
+  "name": "Ясенівка Таїсія Іванівна",
+  "short": "Ясенівка Таїсія",
+  "role": "Стоматолог-терапевт, ендодонт",
+  "title": "Терапевт, ендодонт",
+  "since": 2007,
+  "badges": [],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "2003 р.",
+    "text": "Закінчила Львівський державний медичний університет імені Данила Галицького."
+   },
+   {
+    "when": "2003–2004 рр.",
+    "text": "Інтернатура на базі Львівського державного медичного університету імені Данила Галицького."
+   },
+   {
+    "when": "2004–2007 рр.",
+    "text": "Робота в приватному стоматологічному кабінеті."
+   },
+   {
+    "when": "З 2007 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Ендодонтія — це не лише про збереження зуба, а про збереження довіри. Я працюю так, щоб кожен пацієнт знав: навіть найскладніший випадок має рішення, якщо є знання, терпіння і турбота.",
+  "photo": "/img/doctors/prokopiak-taisiia-ivanivna",
+  "certificates": [
+   "/img/certificates/prokopiak-taisiia-ivanivna-01",
+   "/img/certificates/prokopiak-taisiia-ivanivna-02",
+   "/img/certificates/prokopiak-taisiia-ivanivna-03",
+   "/img/certificates/prokopiak-taisiia-ivanivna-04",
+   "/img/certificates/prokopiak-taisiia-ivanivna-05",
+   "/img/certificates/prokopiak-taisiia-ivanivna-06",
+   "/img/certificates/prokopiak-taisiia-ivanivna-07",
+   "/img/certificates/prokopiak-taisiia-ivanivna-08",
+   "/img/certificates/prokopiak-taisiia-ivanivna-09",
+   "/img/certificates/prokopiak-taisiia-ivanivna-10",
+   "/img/certificates/prokopiak-taisiia-ivanivna-11",
+   "/img/certificates/prokopiak-taisiia-ivanivna-12",
+   "/img/certificates/prokopiak-taisiia-ivanivna-13",
+   "/img/certificates/prokopiak-taisiia-ivanivna-14"
+  ],
+  "services": [
+   "estetychna-stomatolohiia",
+   "endodontiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "leshko-olena-borysivna",
+  "name": "Лешко Олена Борисівна",
+  "short": "Лешко Олена",
+  "role": "Стоматолог-терапевт, дитячий стоматолог",
+  "title": "Терапевт, дитячий стоматолог",
+  "since": 1996,
+  "badges": [],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "1986 р.",
+    "text": "Закінчила Львівський державний медичний університет."
+   },
+   {
+    "when": "1986–87 рр.",
+    "text": "Інтернатура на базі Сумської обласної поліклініки."
+   },
+   {
+    "when": "1988–1996 рр.",
+    "text": "Робота в Городоцькій районній поліклініці на посаді дитячого стоматолога."
+   },
+   {
+    "when": "З 1996 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "У дитячій стоматології важлива не лише техніка, а й довіра. Моє завдання — зробити лікування простим, цікавим та безболісним.",
+  "photo": "/img/doctors/leshko-olena-borysivna",
+  "certificates": [
+   "/img/certificates/leshko-olena-borysivna-01",
+   "/img/certificates/leshko-olena-borysivna-02",
+   "/img/certificates/leshko-olena-borysivna-03",
+   "/img/certificates/leshko-olena-borysivna-04"
+  ],
+  "services": [
+   "dytjacha-stomatologija"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "truskaveckyy-ostap-mykolayovych",
+  "name": "Трускавецький Остап Миколайович",
+  "short": "Трускавецький Остап",
+  "role": "Стоматолог-ортопед, хірург",
+  "title": "Ортопед, хірург",
+  "since": 2019,
+  "badges": [
+   "Член ITI",
+   "Викладач кафедри ортопедичної стоматології"
+  ],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "2018 р.",
+    "text": "Закінчив Львівський національний медичний університет імені Данила Галицького."
+   },
+   {
+    "when": "2016–2018 рр.",
+    "text": "Студентський науковий гурток щелепно-лицевої хірургії ЛНМУ."
+   },
+   {
+    "when": "2018–2019 рр.",
+    "text": "Проходив інтернатуру у стоматологічній клініці «Стоматпрофі»."
+   },
+   {
+    "when": "З 2019 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   },
+   {
+    "when": "З 2021 р.",
+    "text": "Викладач на кафедрі ортопедичної стоматології у Львівському Медичному Інституті."
+   },
+   {
+    "when": "З 2021 р.",
+    "text": "Член організації ITI (International team for implantology)."
+   }
+  ],
+  "quote": "Стоматологія — це знання, які мають працювати. Я планую лікування точно, обґрунтовано і з повагою до кожної анатомічної деталі.",
+  "photo": "/img/doctors/truskaveckyy-ostap-mykolayovych",
+  "certificates": [
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-01",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-02",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-03",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-04",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-05",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-06",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-07",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-08",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-09",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-10",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-11",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-12",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-13",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-14",
+   "/img/certificates/truskaveckyy-ostap-mykolayovych-15"
+  ],
+  "services": [
+   "protezuvannia",
+   "implantatsiia-kistkova-plastyka",
+   "hnatolohiia"
+  ],
+  "cases": [
+   "case3"
+  ]
+ },
+ {
+  "slug": "dudych-olena-eduardivna",
+  "name": "Дудич Олена Едуардівна",
+  "short": "Дудич Олена",
+  "role": "Лікар-гігієніст",
+  "title": "Лікар-гігієніст",
+  "since": 2019,
+  "badges": [],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "2008 р.",
+    "text": "Закінчила медичний коледж «Монада»."
+   },
+   {
+    "when": "2008–2019 рр.",
+    "text": "Робота в центрі стоматологічної імплантації та протезування «ММ»."
+   },
+   {
+    "when": "З 2019 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Гігієна — це перший крок до здоров’я, а не останній у списку. Профілактика має бути свідомим вибором, а не випадковою процедурою. Чиста усмішка — це результат співпраці, знань і щоденної турботи.",
+  "photo": "/img/doctors/dudych-olena-eduardivna",
+  "certificates": [
+   "/img/certificates/dudych-olena-eduardivna-01",
+   "/img/certificates/dudych-olena-eduardivna-02",
+   "/img/certificates/dudych-olena-eduardivna-03",
+   "/img/certificates/dudych-olena-eduardivna-04",
+   "/img/certificates/dudych-olena-eduardivna-05",
+   "/img/certificates/dudych-olena-eduardivna-06"
+  ],
+  "services": [
+   "estetychna-stomatolohiia",
+   "parodontolohiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "kononov-sviatoslav-anatoliiovych",
+  "name": "Кононов Святослав Анатолійович",
+  "short": "Кононов Святослав",
+  "role": "Стоматолог-ортопед",
+  "title": "Ортопед",
+  "since": 2024,
+  "badges": [
+   "Співзасновник клініки"
+  ],
+  "shift": 1,
+  "timeline": [
+   {
+    "when": "2023 р.",
+    "text": "Закінчив Львівський національний медичний університет імені Данила Галицького, спеціальність «Стоматологія»."
+   },
+   {
+    "when": "2023–2024 рр.",
+    "text": "Проходив інтернатуру у Львівському національному медичному університеті імені Данила Галицького, спеціальність «Загальна стоматологія»."
+   },
+   {
+    "when": "2023 р.",
+    "text": "Проходив інтернатуру на базі стоматологічної клініки «Стоматпрофі»."
+   },
+   {
+    "when": "З 2024 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі» (м. Львів) та є її співзасновником."
+   }
+  ],
+  "quote": "Стоматологія — це діалог між медициною та мистецтвом. Точність, естетика і розуміння людських потреб формують те, що зрештою стає справжньою усмішкою.",
+  "photo": "/img/doctors/kononov-sviatoslav-anatoliiovych",
+  "certificates": [
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-01",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-02",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-03",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-04",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-05",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-06",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-07",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-08",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-09",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-10",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-11",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-12",
+   "/img/certificates/kononov-sviatoslav-anatoliiovych-13"
+  ],
+  "services": [
+   "estetychna-stomatolohiia",
+   "protezuvannia",
+   "hnatolohiia"
+  ],
+  "cases": [
+   "case2",
+   "case1"
+  ]
+ },
+ {
+  "slug": "semen-natalja-vasylivna",
+  "name": "Семен Наталія Василівна",
+  "short": "Семен Наталія",
+  "role": "Стоматолог-ортодонт",
+  "title": "Ортодонт",
+  "since": 1995,
+  "badges": [],
+  "shift": 2,
+  "timeline": [
+   {
+    "when": "1988 р.",
+    "text": "Закінчила Львівський державний медичний інститут."
+   },
+   {
+    "when": "1989–1990 рр.",
+    "text": "Проходила інтернатуру на базі Тернопільської обласної стоматологічної поліклініки."
+   },
+   {
+    "when": "З 1995 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Ортодонтія — це не шаблонне вирівнювання, а точна відповідь на індивідуальну анатомію. Кожен прикус — це унікальна задача, яка потребує знань, досвіду та терпіння. Я вірю, що гармонія посмішки починається з глибокого розуміння її основ.",
+  "photo": "/img/doctors/semen-natalja-vasylivna",
+  "certificates": [
+   "/img/certificates/semen-natalja-vasylivna-01",
+   "/img/certificates/semen-natalja-vasylivna-02",
+   "/img/certificates/semen-natalja-vasylivna-03"
+  ],
+  "services": [
+   "ortodontiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "semen-roman-romanovych",
+  "name": "Семен Роман Романович",
+  "short": "Семен Роман",
+  "role": "Стоматолог-ортопед, хірург",
+  "title": "Ортопед, хірург",
+  "since": 1995,
+  "badges": [],
+  "shift": 2,
+  "timeline": [
+   {
+    "when": "1988 р.",
+    "text": "Закінчив Львівський державний медичний інститут."
+   },
+   {
+    "when": "1989–1990 рр.",
+    "text": "Проходив інтернатуру на базі Тернопільської обласної стоматологічної поліклініки."
+   },
+   {
+    "when": "З 1995 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Завдяки поєднанню хірургічної точності, ортопедичного бачення та багаторічного досвіду, лікування зубів перетворюється на процес, де кожен етап — це крок до стабільної функції, естетики та довготривалого результату.",
+  "photo": "/img/doctors/semen-roman-romanovych",
+  "certificates": [
+   "/img/certificates/semen-roman-romanovych-01",
+   "/img/certificates/semen-roman-romanovych-02",
+   "/img/certificates/semen-roman-romanovych-03",
+   "/img/certificates/semen-roman-romanovych-04"
+  ],
+  "services": [
+   "protezuvannia",
+   "implantatsiia-kistkova-plastyka",
+   "hnatolohiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "papka-oksana-mihajlivna",
+  "name": "Папка Оксана Михайлівна",
+  "short": "Папка Оксана",
+  "role": "Стоматолог-терапевт, ендодонт",
+  "title": "Терапевт, ендодонт",
+  "since": 1996,
+  "badges": [],
+  "shift": 2,
+  "timeline": [
+   {
+    "when": "1989 р.",
+    "text": "Закінчила Львівський державний медичний інститут."
+   },
+   {
+    "when": "1989–1990 рр.",
+    "text": "Проходила інтернатуру на базі ЛДМІ."
+   },
+   {
+    "when": "З 1996 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі»."
+   }
+  ],
+  "quote": "Лікування зубів — це процес, що вимагає точності, знань і довіри. Моє лікування — це не просто техніка, а турбота, що повертає посмішці її природну силу і тепло.",
+  "photo": "/img/doctors/papka-oksana-mihajlivna",
+  "certificates": [
+   "/img/certificates/papka-oksana-mihajlivna-01",
+   "/img/certificates/papka-oksana-mihajlivna-02",
+   "/img/certificates/papka-oksana-mihajlivna-03",
+   "/img/certificates/papka-oksana-mihajlivna-04",
+   "/img/certificates/papka-oksana-mihajlivna-05",
+   "/img/certificates/papka-oksana-mihajlivna-06",
+   "/img/certificates/papka-oksana-mihajlivna-07",
+   "/img/certificates/papka-oksana-mihajlivna-08",
+   "/img/certificates/papka-oksana-mihajlivna-09",
+   "/img/certificates/papka-oksana-mihajlivna-10"
+  ],
+  "services": [
+   "estetychna-stomatolohiia",
+   "endodontiia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "kolos-andriy",
+  "name": "Колос Андрій Валентинович",
+  "short": "Колос Андрій",
+  "role": "Лікар-стоматолог-терапевт, ортопед",
+  "title": "Терапевт, ортопед",
+  "since": 2020,
+  "badges": [],
+  "shift": 2,
+  "timeline": [
+   {
+    "when": "2014 р.",
+    "text": "Закінчив Львівський національний медичний університет імені Данила Галицького."
+   },
+   {
+    "when": "2014–2016 рр.",
+    "text": "Інтернатура на базі Центру стоматологічної імплантації та протезування «ММ»."
+   },
+   {
+    "when": "З 2020 р.",
+    "text": "Працює у стоматологічній клініці «Стоматпрофі» (м. Львів)."
+   }
+  ],
+  "quote": "",
+  "photo": "/img/doctors/kolos-andriy",
+  "certificates": [
+   "/img/certificates/kolos-andriy-01",
+   "/img/certificates/kolos-andriy-02",
+   "/img/certificates/kolos-andriy-03",
+   "/img/certificates/kolos-andriy-04",
+   "/img/certificates/kolos-andriy-05",
+   "/img/certificates/kolos-andriy-06",
+   "/img/certificates/kolos-andriy-07",
+   "/img/certificates/kolos-andriy-08",
+   "/img/certificates/kolos-andriy-09"
+  ],
+  "services": [
+   "estetychna-stomatolohiia",
+   "protezuvannia"
+  ],
+  "cases": []
+ },
+ {
+  "slug": "yacyshyn-volodymyr-lyubomyrovych",
+  "name": "Яцишин Володимир Любомирович",
+  "short": "Яцишин Володимир",
+  "role": "Зубний технік",
+  "title": "Зубний технік",
+  "since": 2016,
+  "badges": [
+   "Досвід у LABO Piotr Kunicki, Варшава"
+  ],
+  "shift": 2,
+  "timeline": [
+   {
+    "when": "2002 р.",
+    "text": "Закінчив Львівський Державний Коледж імені Андрея Крупинського за спеціальністю «Стоматологія ортопедична», кваліфікація зубний технік."
+   },
+   {
+    "when": "З 2002 р.",
+    "text": "Приватна практика."
+   },
+   {
+    "when": "2015–2016 рр.",
+    "text": "В лабораторії LABO Piotr Kunicki, Варшава."
+   },
+   {
+    "when": "З 2016 р.",
+    "text": "Співпраця з клінікою «Стоматпрофі»."
+   }
+  ],
+  "quote": "Кожна реставрація — це результат точного планування, сучасних матеріалів та командної роботи з лікарем. Міжнародний досвід й майстерність дозволяють створювати конструкції, які працюють природно та виглядають бездоганно.",
+  "photo": "",
+  "certificates": [
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-01",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-02",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-03",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-04",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-05",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-06",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-07",
+   "/img/certificates/yacyshyn-volodymyr-lyubomyrovych-08"
+  ],
+  "services": [
+   "protezuvannia"
+  ],
+  "cases": []
+ }
+]

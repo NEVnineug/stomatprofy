@@ -1,0 +1,169 @@
+---
+import Img from './Img.astro';
+interface Props {
+  before: string;
+  after: string;
+  label: string;
+  sizes?: string;
+}
+const { before, after, label, sizes = '(max-width: 900px) 100vw, 640px' } = Astro.props;
+---
+
+<div class="ba" data-ba style="--pos:50%">
+  <Img src={after} alt={`Після лікування: ${label}`} sizes={sizes} class="ba__img" />
+  <div class="ba__before" aria-hidden="true">
+    <Img src={before} alt="" sizes={sizes} class="ba__img" />
+  </div>
+  <span class="ba__tag ba__tag--before">До</span>
+  <span class="ba__tag ba__tag--after">Після</span>
+  <div class="ba__handle" aria-hidden="true">
+    <span class="ba__knob">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        ><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg
+      >
+    </span>
+  </div>
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    class="ba__range"
+    aria-label={`Порівняння «до» і «після»: ${label}`}
+    data-ba-range
+  />
+</div>
+
+<style>
+  .ba {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--sand-2);
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .ba :global(.ba__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .ba__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba__tag {
+    position: absolute;
+    top: 0.9rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(20 10 12 / 0.55);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .ba__tag--before {
+    left: 0.9rem;
+  }
+  .ba__tag--after {
+    right: 0.9rem;
+  }
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.3);
+    pointer-events: none;
+  }
+  .ba__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--wine-700);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  }
+  .ba__knob svg {
+    width: 22px;
+    height: 22px;
+  }
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .ba__range:focus-visible ~ .ba__handle .ba__knob,
+  .ba:has(.ba__range:focus-visible) .ba__knob {
+    outline: 3px solid var(--wine-600);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>('[data-ba-range]')!;
+    const set = (v: number) => el.style.setProperty('--pos', `${Math.max(0, Math.min(100, v))}%`);
+    range.addEventListener('input', () => set(Number(range.value)));
+    // Smooth drag across the whole image (pointer events work better than the native range on touch).
+    let dragging = false;
+    let start: { x: number; y: number } | null = null;
+    const fromEvent = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const v = ((e.clientX - r.left) / r.width) * 100;
+      range.value = String(Math.round(v));
+      set(v);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        // wait to see whether the finger moves sideways (drag) or vertically (page scroll)
+        start = { x: e.clientX, y: e.clientY };
+        return;
+      }
+      e.preventDefault();
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (start && !dragging) {
+        const dx = Math.abs(e.clientX - start.x);
+        const dy = Math.abs(e.clientY - start.y);
+        if (dx > 6 && dx > dy) {
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+        } else if (dy > 8) start = null;
+      }
+      if (dragging) fromEvent(e);
+    });
+    const end = () => {
+      dragging = false;
+      start = null;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  });
+</script>

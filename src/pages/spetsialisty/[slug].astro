@@ -1,0 +1,450 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import DoctorCard from '../../components/DoctorCard.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { doctors, serviceBySlug, serviceUrl, caseById, plural, type Doctor } from '../../lib/data';
+import { clinic } from '../../config';
+
+export function getStaticPaths() {
+  return doctors.map((d) => ({ params: { slug: d.slug }, props: { doctor: d } }));
+}
+const { doctor: d } = Astro.props as { doctor: Doctor };
+const isTech = d.slug === 'yacyshyn-volodymyr-lyubomyrovych';
+const years = new Date().getFullYear() - d.since;
+const svc = d.services.map(serviceBySlug);
+const relCases = d.cases.map(caseById);
+const related = doctors
+  .filter((o) => o.slug !== d.slug && o.photo && o.services.some((s) => d.services.includes(s)))
+  .concat(doctors.filter((o) => o.slug !== d.slug && o.photo))
+  .filter((o, i, arr) => arr.findIndex((x) => x.slug === o.slug) === i)
+  .slice(0, 4);
+const site = Astro.site!.toString().replace(/\/$/, '');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': isTech ? 'Person' : 'Physician',
+  name: d.name,
+  jobTitle: d.role,
+  url: `${site}/spetsialisty/${d.slug}/`,
+  image: d.photo ? `${site}${d.photo}-960.webp` : undefined,
+  worksFor: { '@id': `${site}/#clinic` },
+  ...(isTech ? {} : { medicalSpecialty: 'Dentistry', address: { '@type': 'PostalAddress', streetAddress: 'вул. Дорошенка, 31', addressLocality: 'Львів', addressCountry: 'UA' } }),
+};
+---
+
+<Base
+  title={`${d.name} — ${d.role.toLowerCase()}`}
+  description={`${d.name}, ${d.role.toLowerCase()} клініки «Стоматпрофі» у Львові. Освіта, досвід, сертифікати${relCases.length ? ', приклади робіт' : ''}. Запис на консультацію.`}
+  image={d.photo ? `${d.photo}-960.webp` : undefined}
+  jsonLd={[ld]}
+>
+  <section class="dhero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Лікарі', href: '/spetsialisty/' }, { label: d.name }]} />
+      <div class="dhero__grid">
+        <div class="dhero__photo">
+          {
+            d.photo ? (
+              <Img src={d.photo} alt={d.name} eager sizes="(max-width: 900px) 100vw, 44vw" />
+            ) : (
+              <div class="dhero__ph" aria-hidden="true">
+                <Icon name="crown" />
+              </div>
+            )
+          }
+        </div>
+        <div class="dhero__info">
+          <p class="dhero__role">{d.role}</p>
+          <h1>{d.name}</h1>
+          {
+            d.badges.length > 0 && (
+              <div class="dhero__badges">
+                {d.badges.map((b) => (
+                  <span class="chip">
+                    <Icon name="award" />
+                    {b}
+                  </span>
+                ))}
+              </div>
+            )
+          }
+          {
+            d.quote && (
+              <blockquote class="dhero__quote">
+                <p>«{d.quote}»</p>
+              </blockquote>
+            )
+          }
+          <dl class="dhero__facts">
+            <div>
+              <dt>{isTech ? 'Співпраця з клінікою' : 'У «Стоматпрофі»'}</dt>
+              <dd>з {d.since} року · {years} {plural(years, 'рік', 'роки', 'років')}</dd>
+            </div>
+            {
+              !isTech && (
+                <div>
+                  <dt>Прийом</dt>
+                  <dd>{d.shift === 1 ? 'I зміна' : 'II зміна'}</dd>
+                </div>
+              )
+            }
+            <div>
+              <dt>Сертифікати</dt>
+              <dd>{d.certificates.length}</dd>
+            </div>
+          </dl>
+          {
+            svc.length > 0 && (
+              <div class="dhero__svc">
+                <span class="muted">Напрямки:</span>
+                {svc.map((s) => (
+                  <a href={serviceUrl(s.slug)} class="chip chip--line">
+                    <Icon name={s.icon} />
+                    {s.name}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+          <div class="dhero__actions">
+            {
+              isTech ? (
+                <button type="button" class="btn" data-book>
+                  <Icon name="calendar" />
+                  Записатися на консультацію
+                </button>
+              ) : (
+                <button type="button" class="btn" data-book data-doctor={d.name}>
+                  <Icon name="calendar" />
+                  Записатися до лікаря
+                </button>
+              )
+            }
+            <a href={clinic.phones[1].href} class="btn btn--ghost"><Icon name="phone" />{clinic.phones[1].label}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container dbody">
+      <div>
+        <h2 class="h-3">Освіта та досвід</h2>
+      </div>
+      <ol class="tl">
+        {
+          d.timeline.map((t, i) => (
+            <li data-reveal style={`--d:${i * 0.05}s`}>
+              <span class="tl__when">{t.when}</span>
+              <p>{t.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    d.certificates.length > 0 && (
+      <section class="section section--sand">
+        <div class="container">
+          <div class="section-head section-head--row">
+            <div>
+              <span class="eyebrow">Безперервне навчання</span>
+              <h2>Сертифікати та дипломи</h2>
+            </div>
+            <span class="muted">Натисніть, щоб збільшити</span>
+          </div>
+          <div class="certs">
+            {d.certificates.map((c, i) => (
+              <a href={`${c}-1200.webp`} data-lightbox="certs" data-caption={`Сертифікат ${i + 1} з ${d.certificates.length}`} class="certs__item">
+                <Img src={c} alt={`Сертифікат ${i + 1}: ${d.name}`} sizes="(max-width: 600px) 45vw, 200px" max={360} />
+                <span class="certs__zoom" aria-hidden="true">
+                  <Icon name="zoom-in" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    relCases.length > 0 && (
+      <section class="section section--white">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Приклади робіт</span>
+            <h2>Клінічні випадки за участі лікаря</h2>
+          </div>
+          <div class="cases-stack">
+            {relCases.map((c) => (
+              <CaseCard item={c} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Команда</span>
+          <h2>Лікарі, з якими працює {d.short.split(' ')[1]}</h2>
+        </div>
+        <a href="/spetsialisty/" class="link-arrow">Уся команда <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {related.map((o, i) => <DoctorCard doctor={o} index={i} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dhero {
+    padding: clamp(1.6rem, 1rem + 2vw, 2.6rem) 0 clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    background:
+      radial-gradient(900px 420px at 90% 0%, var(--wine-50), transparent 70%),
+      var(--paper);
+  }
+  .dhero__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .dhero__photo {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 4 / 4.4;
+    background: linear-gradient(180deg, var(--sand), var(--sand-2));
+    box-shadow: var(--shadow);
+  }
+  .dhero__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .dhero__ph {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--wine-200);
+  }
+  .dhero__ph :global(.icon) {
+    width: 120px;
+    height: 120px;
+    stroke-width: 0.8;
+  }
+  .dhero__role {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--wine-700);
+  }
+  .dhero h1 {
+    margin: 0.7rem 0 1rem;
+    font-size: var(--fs-3xl);
+  }
+  .dhero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .dhero__quote {
+    margin: 1.6rem 0 0;
+    padding: 0 0 0 1.4rem;
+    border-left: 2px solid var(--wine-600);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .dhero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 2.4rem;
+    margin: 1.8rem 0 0;
+    padding: 1.2rem 0;
+    border-block: 1px solid var(--line);
+  }
+  .dhero__facts dt {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dhero__facts dd {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+  }
+  .dhero__svc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.3rem;
+    font-size: 0.9rem;
+  }
+  .dhero__svc a {
+    text-decoration: none;
+  }
+  .dhero__svc a:hover {
+    border-color: var(--wine-600);
+    color: var(--wine-700);
+  }
+  .dhero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+  @media (max-width: 900px) {
+    .dhero__grid {
+      grid-template-columns: 1fr;
+    }
+    .dhero__photo {
+      aspect-ratio: 4 / 3.6;
+    }
+  }
+  @media (max-width: 560px) {
+    .dhero__facts {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .dhero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  .dbody {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 2rem 4rem;
+  }
+  @media (max-width: 800px) {
+    .dbody {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tl {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tl::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 1px;
+    background: var(--line-2);
+  }
+  .tl li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.4rem;
+    padding: 0 0 1.6rem 2.2rem;
+  }
+  .tl li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.45rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--wine-700);
+  }
+  .tl li:last-child::before {
+    background: var(--wine-700);
+  }
+  .tl__when {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--wine-700);
+    line-height: 1.4;
+  }
+  .tl p {
+    color: var(--ink-2);
+  }
+  @media (max-width: 560px) {
+    .tl li {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+
+  .certs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1rem;
+  }
+  .certs__item {
+    position: relative;
+    display: block;
+    aspect-ratio: 7 / 10;
+    padding: 0.6rem;
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s;
+  }
+  .certs__item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .certs__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .certs__zoom {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.25s var(--ease);
+  }
+  .certs__item:hover .certs__zoom,
+  .certs__item:focus-visible .certs__zoom {
+    opacity: 1;
+    transform: none;
+  }
+  .certs__zoom :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  .cases-stack {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+</style>

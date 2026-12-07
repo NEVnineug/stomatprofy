@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CaseCard from '../components/CaseCard.astro';
+import Icon from '../components/Icon.astro';
+import { cases } from '../lib/data';
+---
+
+<Base
+  title="Результати лікування: клінічні кейси до і після"
+  description="Реальні клінічні випадки клініки «Стоматпрофі»: імплантація, реабілітація на імплантатах, керамічні вініри. Фото до і після, план лікування, терміни."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Результати лікування' }]} />
+      <span class="eyebrow">Клінічні кейси</span>
+      <h1>Результати, <em>до і після</em></h1>
+      <p class="lead">
+        Кожен випадок — це окрема історія, яку пацієнт і команда пишуть разом. Тут — запит, план лікування та результат.
+        Перетягніть повзунок на фото, щоб порівняти.
+      </p>
+      <nav class="case-nav" aria-label="Кейси">
+        {cases.map((c, i) => <a href={`#${c.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{c.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cases-stack">
+      {cases.map((c) => <CaseCard item={c} headingLevel="h2" />)}
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="container note">
+      <Icon name="shield" />
+      <p>
+        Фото опубліковано за згодою пацієнтів. Результат лікування залежить від індивідуальної клінічної ситуації — план і
+        прогноз лікар обговорює з вами на консультації.
+      </p>
+      <button type="button" class="btn" data-book>Обговорити свій випадок</button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .case-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .case-nav a {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.55rem 1rem 0.55rem 0.6rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .case-nav a:hover {
+    border-color: var(--wine-600);
+  }
+  .case-nav span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--wine-50);
+    color: var(--wine-700);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .cases-stack {
+    display: grid;
+    gap: clamp(4rem, 3rem + 3vw, 6.5rem);
+  }
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem 2rem;
+    flex-wrap: wrap;
+  }
+  .note > :global(.icon) {
+    width: 44px;
+    height: 44px;
+    color: var(--wine-700);
+  }
+  .note p {
+    flex: 1 1 400px;
+    margin: 0;
+    color: var(--ink-2);
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+export type QA = { q: string; a: string };
+interface Props {
+  items: QA[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((it, i) => (
+      <details class="faq__item" name="faq" open={i === 0} data-reveal style={`--d:${i * 0.04}s`}>
+        <summary>
+          <span>{it.q}</span>
+          <span class="faq__icon" aria-hidden="true">
+            <Icon name="plus" />
+          </span>
+        </summary>
+        <div class="faq__a" set:html={it.a} />
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .faq__item {
+    border-radius: var(--r);
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .faq__item[open] {
+    border-color: var(--line-2);
+    box-shadow: var(--shadow-sm);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    font-weight: 600;
+    font-size: 1.04rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--wine-700);
+    flex: none;
+    transition:
+      transform 0.3s var(--ease),
+      background 0.3s;
+  }
+  .faq__item[open] .faq__icon {
+    transform: rotate(45deg);
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .faq__icon :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  .faq__a {
+    padding: 0 1.4rem 1.3rem;
+    color: var(--ink-2);
+    max-width: 75ch;
+  }
+  .faq__a :global(a) {
+    color: var(--wine-700);
+  }
+</style>

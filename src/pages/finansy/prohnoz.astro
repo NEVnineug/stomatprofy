@@ -1,0 +1,236 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+
+const pillars = [
+  {
+    icon: 'heart',
+    title: 'Здоров’я, функція, естетика',
+    text: 'Мета лікування — здоров’я та краса зубів, відтворення функції та естетики, вищий комфорт і якість життя кожного пацієнта.',
+  },
+  {
+    icon: 'users',
+    title: 'Ви — частина команди',
+    text: 'Завдяки психологічному контакту між лікарем і пацієнтом формується спільне розуміння проблеми та шляхів її вирішення.',
+  },
+  {
+    icon: 'sparkles',
+    title: 'Безболісно й комфортно',
+    text: 'Стереотип «лікувати зуби — боляче і страшно» давно застарів. Лікування в клініці проходить безболісно й комфортно.',
+  },
+  {
+    icon: 'scan',
+    title: 'Цифрові технології',
+    text: 'Працюємо з точними даними. Внутрішньоротові камери виводять зображення на екран — ви бачите свої зуби разом із лікарем.',
+  },
+];
+
+const checks = [
+  { icon: 'sparkle', title: 'Рівень гігієни', text: 'Наскільки якісно ви доглядаєте за порожниною рота вдома.' },
+  { icon: 'gum', title: 'Стан ясен', text: 'Здоров’я тканин, що утримують зуби, імплантати й конструкції.' },
+  { icon: 'jaw', title: 'Контроль оклюзії', text: 'Правильне змикання зубів і рівномірний розподіл навантаження.' },
+];
+---
+
+<Base
+  title="Прогноз лікування: як ми зберігаємо результат"
+  description="Що означає прогноз стоматологічного лікування в клініці «Стоматпрофі»: цілі лікування, комфорт, цифрові технології та планові огляди, від яких залежить довговічність результату."
+>
+  <section class="page-hero">
+    <div class="container phero">
+      <div>
+        <Breadcrumbs items={[{ label: 'Прогноз лікування' }]} />
+        <span class="eyebrow">Фінанси · Прогноз</span>
+        <h1>Чесний прогноз <em>замість гучних обіцянок</em></h1>
+        <p class="lead">
+          Іноді результат досягається легко і швидко, іноді — довго й непросто. Але всі зусилля команди спрямовані на те,
+          щоб він був високим і довговічним.
+        </p>
+      </div>
+      <div class="phero__img">
+        <Img src="/img/gallery/komanda-08" alt="Лікар пояснює пацієнтці план лікування на екрані" eager sizes="(max-width: 960px) 100vw, 42vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Наш підхід</span>
+        <h2>На чому тримається <em>результат</em></h2>
+      </div>
+      <div class="grid grid--4 pillars">
+        {
+          pillars.map((p, i) => (
+            <div class="card pillar" data-reveal style={`--d:${i * 0.06}s`}>
+              <Icon name={p.icon} />
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark honest">
+    <div class="container honest__grid">
+      <div data-reveal>
+        <span class="eyebrow">Про гарантії</span>
+        <h2>Абсолютних гарантій <em>не існує</em></h2>
+      </div>
+      <div class="honest__text" data-reveal style="--d:.08s">
+        <p>
+          Після завершення лікування ніхто не може дати абсолютних гарантій: лікарі — не чарівники. Натомість існують
+          <b>статистика і прогноз</b>, за допомогою яких лікар відстежує, як працює ваша зубощелепна система далі.
+        </p>
+        <p>
+          Сучасна стоматологія вирішує широкий спектр проблем завдяки новітнім технологіям, якісним інструментам і
+          матеріалам. А довговічність результату ми забезпечуємо разом — лікар і пацієнт.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Планові огляди</span>
+        <h2>Три речі, які лікар <em>перевіряє щоразу</em></h2>
+        <p class="lead">
+          Запорука успішної роботи зубощелепної системи — регулярні планові огляди. Якщо ці три складові в нормі, прогноз
+          лікування позитивний.
+        </p>
+      </div>
+      <ol class="checks">
+        {
+          checks.map((c, i) => (
+            <li data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="checks__n">{i + 1}</span>
+              <Icon name={c.icon} />
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="checks__cta">
+        <button type="button" class="btn" data-book data-service="Пародонтологія">Записатися на огляд</button>
+        <a href="/napriamky/parodontolohiia/" class="btn btn--ghost">Про пародонтологію та гігієну</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .phero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
+  }
+  .phero__img {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow);
+  }
+  .phero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pillar {
+    padding: 1.8rem 1.6rem;
+  }
+  .pillar :global(.icon) {
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+    border-radius: 14px;
+    background: var(--wine-50);
+    color: var(--wine-700);
+    margin-bottom: 1.2rem;
+  }
+  .pillar h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .honest__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .honest h2 {
+    margin: 0;
+  }
+  .honest__text p {
+    font-size: 1.1rem;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .honest__text b {
+    color: #fff;
+  }
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .checks li {
+    position: relative;
+    padding: 2rem 1.8rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .checks__n {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--wine-100);
+  }
+  .checks li :global(.icon) {
+    width: 40px;
+    height: 40px;
+    color: var(--wine-700);
+    margin-bottom: 1rem;
+  }
+  .checks h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .checks p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .checks__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 960px) {
+    .phero,
+    .honest__grid {
+      grid-template-columns: 1fr;
+    }
+    .checks {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

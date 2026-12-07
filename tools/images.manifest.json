@@ -1,0 +1,1102 @@
+{
+ "/sites/default/files/directions/estetychna-stomatologija-004.jpg": {
+  "kind": "services",
+  "name": "estetychna-stomatolohiia"
+ },
+ "/sites/default/files/directions/ditjacha-stomatologija-002.jpg": {
+  "kind": "services",
+  "name": "dytjacha-stomatologija"
+ },
+ "/sites/default/files/directions/protezuvannja-001.jpg": {
+  "kind": "services",
+  "name": "protezuvannia"
+ },
+ "/sites/default/files/directions/hirurgija-018.jpg": {
+  "kind": "services",
+  "name": "implantatsiia-kistkova-plastyka"
+ },
+ "/sites/default/files/directions/endodontija-030.jpg": {
+  "kind": "services",
+  "name": "endodontiia"
+ },
+ "/sites/default/files/directions/ortodontija-000.jpg": {
+  "kind": "services",
+  "name": "ortodontiia"
+ },
+ "/sites/default/files/directions/paradontologija-rozdil.jpg": {
+  "kind": "services",
+  "name": "parodontolohiia"
+ },
+ "/sites/default/files/directions/gnatologija004.jpg": {
+  "kind": "services",
+  "name": "hnatolohiia"
+ },
+ "/sites/default/files/doctor-mainphoto/olekshii-petro-m04.jpg": {
+  "kind": "doctors",
+  "name": "olekshii-petro-vasylovych"
+ },
+ "/sites/default/files/certif/certif_olekshiy_01.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-01"
+ },
+ "/sites/default/files/certif/certif_olekshiy_02.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-02"
+ },
+ "/sites/default/files/certif/certif_olekshiy_03.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-03"
+ },
+ "/sites/default/files/certif/certif_olekshiy_04.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-04"
+ },
+ "/sites/default/files/certif/certif_olekshiy_05.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-05"
+ },
+ "/sites/default/files/certif/certif_olekshiy_06.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-06"
+ },
+ "/sites/default/files/certif/certif_olekshiy_07.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-07"
+ },
+ "/sites/default/files/certif/certif_olekshiy_08.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-08"
+ },
+ "/sites/default/files/certif/certif_olekshiy_09.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-09"
+ },
+ "/sites/default/files/certif/certif_olekshiy_10.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-10"
+ },
+ "/sites/default/files/certif/certif_olekshiy_19.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-11"
+ },
+ "/sites/default/files/certif/certif_olekshiy_20.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-12"
+ },
+ "/sites/default/files/certif/certif_olekshiy_21.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-13"
+ },
+ "/sites/default/files/certif/certif_olekshiy_23_0.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-14"
+ },
+ "/sites/default/files/certif/certif_olekshiy_28.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-15"
+ },
+ "/sites/default/files/certif/certif_olekshiy_29.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-16"
+ },
+ "/sites/default/files/certif/certif_olekshiy_11.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-17"
+ },
+ "/sites/default/files/certif/certif_olekshiy_12.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-18"
+ },
+ "/sites/default/files/certif/certif_olekshiy_13.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-19"
+ },
+ "/sites/default/files/certif/certif_olekshiy_14.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-20"
+ },
+ "/sites/default/files/certif/certif_olekshiy_15.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-21"
+ },
+ "/sites/default/files/certif/certif_olekshiy_16.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-22"
+ },
+ "/sites/default/files/certif/certif_olekshiy_17.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-23"
+ },
+ "/sites/default/files/certif/certif_olekshiy_18.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-24"
+ },
+ "/sites/default/files/certif/certif_olekshiy_22_0.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-25"
+ },
+ "/sites/default/files/certif/certif_olekshiy_24.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-26"
+ },
+ "/sites/default/files/certif/certif_olekshiy_25.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-27"
+ },
+ "/sites/default/files/certif/certif_olekshiy_26.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-28"
+ },
+ "/sites/default/files/certif/certif_olekshiy_27.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-29"
+ },
+ "/sites/default/files/certif/certif_olekshiy_30.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-petro-vasylovych-30"
+ },
+ "/sites/default/files/doctor-mainphoto/olekshii-natalia-m01.jpg": {
+  "kind": "doctors",
+  "name": "olekshii-nataliia-petrivna"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_01.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-01"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_01b.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-02"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_02.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-03"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_03.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-04"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_04.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-05"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_05.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-06"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_06.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-07"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_07.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-08"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_08.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-09"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_09.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-10"
+ },
+ "/sites/default/files/certif/certif_olekshiy_n_10.jpg": {
+  "kind": "certificates",
+  "name": "olekshii-nataliia-petrivna-11"
+ },
+ "/sites/default/files/doctor-mainphoto/iasenivka-taisiia-m01.jpg": {
+  "kind": "doctors",
+  "name": "prokopiak-taisiia-ivanivna"
+ },
+ "/sites/default/files/certif/certif_prokopiak_01.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-01"
+ },
+ "/sites/default/files/certif/certif_prokopiak_02.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-02"
+ },
+ "/sites/default/files/certif/certif_prokopiak_03.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-03"
+ },
+ "/sites/default/files/certif/certif_prokopiak_04.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-04"
+ },
+ "/sites/default/files/certif/certif_prokopiak_05.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-05"
+ },
+ "/sites/default/files/certif/certif_prokopiak_06.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-06"
+ },
+ "/sites/default/files/certif/certif_prokopiak_07.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-07"
+ },
+ "/sites/default/files/certif/certif_prokopiak_08.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-08"
+ },
+ "/sites/default/files/certif/certif_prokopiak_09.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-09"
+ },
+ "/sites/default/files/certif/certif_prokopiak_10.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-10"
+ },
+ "/sites/default/files/certif/certif_prokopiak_11.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-11"
+ },
+ "/sites/default/files/certif/certif_prokopiak_12.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-12"
+ },
+ "/sites/default/files/certif/certif_prokopiak_13_0.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-13"
+ },
+ "/sites/default/files/certif/certif_prokopiak_14.jpg": {
+  "kind": "certificates",
+  "name": "prokopiak-taisiia-ivanivna-14"
+ },
+ "/sites/default/files/doctor-mainphoto/leshko-olena-m01.jpg": {
+  "kind": "doctors",
+  "name": "leshko-olena-borysivna"
+ },
+ "/sites/default/files/certif/certif_leshko_01.jpg": {
+  "kind": "certificates",
+  "name": "leshko-olena-borysivna-01"
+ },
+ "/sites/default/files/certif/certif_leshko_02.jpg": {
+  "kind": "certificates",
+  "name": "leshko-olena-borysivna-02"
+ },
+ "/sites/default/files/certif/certif_leshko_03.jpg": {
+  "kind": "certificates",
+  "name": "leshko-olena-borysivna-03"
+ },
+ "/sites/default/files/certif/certif_leshko_03_0.jpg": {
+  "kind": "certificates",
+  "name": "leshko-olena-borysivna-04"
+ },
+ "/sites/default/files/doctor-mainphoto/truskavetskii-ostap-m01.jpg": {
+  "kind": "doctors",
+  "name": "truskaveckyy-ostap-mykolayovych"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_01.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-01"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_02.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-02"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_03.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-03"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_04.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-04"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_05.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-05"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_06.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-06"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_07.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-07"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_08.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-08"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_09.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-09"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_10.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-10"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_11.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-11"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_12.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-12"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_13.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-13"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_14.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-14"
+ },
+ "/sites/default/files/certif/certif_truskavetskyy_15.jpg": {
+  "kind": "certificates",
+  "name": "truskaveckyy-ostap-mykolayovych-15"
+ },
+ "/sites/default/files/doctor-mainphoto/dudych-olena-m01.jpg": {
+  "kind": "doctors",
+  "name": "dudych-olena-eduardivna"
+ },
+ "/sites/default/files/certif/certif_dudych_01.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-01"
+ },
+ "/sites/default/files/certif/certif_dudych_02.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-02"
+ },
+ "/sites/default/files/certif/certif_dudych_03.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-03"
+ },
+ "/sites/default/files/certif/certif_dudych_04.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-04"
+ },
+ "/sites/default/files/certif/certif_dudych_05.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-05"
+ },
+ "/sites/default/files/certif/certif_dudych_06.jpg": {
+  "kind": "certificates",
+  "name": "dudych-olena-eduardivna-06"
+ },
+ "/sites/default/files/doctor-mainphoto/kononov-sviatoslav-m01.jpg": {
+  "kind": "doctors",
+  "name": "kononov-sviatoslav-anatoliiovych"
+ },
+ "/sites/default/files/certif/certif_kononov_01.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-01"
+ },
+ "/sites/default/files/certif/certif_kononov_02.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-02"
+ },
+ "/sites/default/files/certif/certif_kononov_03.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-03"
+ },
+ "/sites/default/files/certif/certif_kononov_04.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-04"
+ },
+ "/sites/default/files/certif/certif_kononov_05.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-05"
+ },
+ "/sites/default/files/certif/certif_kononov_06.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-06"
+ },
+ "/sites/default/files/certif/certif_kononov_07.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-07"
+ },
+ "/sites/default/files/certif/certif_kononov_08.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-08"
+ },
+ "/sites/default/files/certif/certif_kononov_09.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-09"
+ },
+ "/sites/default/files/certif/certif_kononov_10.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-10"
+ },
+ "/sites/default/files/certif/certif_kononov_11.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-11"
+ },
+ "/sites/default/files/certif/certif_kononov_12.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-12"
+ },
+ "/sites/default/files/certif/certif_kononov_13.jpg": {
+  "kind": "certificates",
+  "name": "kononov-sviatoslav-anatoliiovych-13"
+ },
+ "/sites/default/files/doctor-mainphoto/semen-natalia-m01.jpg": {
+  "kind": "doctors",
+  "name": "semen-natalja-vasylivna"
+ },
+ "/sites/default/files/certif/certif_semennv_01.jpg": {
+  "kind": "certificates",
+  "name": "semen-natalja-vasylivna-01"
+ },
+ "/sites/default/files/certif/certif_semennv_02.jpg": {
+  "kind": "certificates",
+  "name": "semen-natalja-vasylivna-02"
+ },
+ "/sites/default/files/certif/certif_semennv_03.jpg": {
+  "kind": "certificates",
+  "name": "semen-natalja-vasylivna-03"
+ },
+ "/sites/default/files/doctor-mainphoto/semen-roman-m01.jpg": {
+  "kind": "doctors",
+  "name": "semen-roman-romanovych"
+ },
+ "/sites/default/files/certif/certif_semenrr_01.jpg": {
+  "kind": "certificates",
+  "name": "semen-roman-romanovych-01"
+ },
+ "/sites/default/files/certif/certif_semenrr_02.jpg": {
+  "kind": "certificates",
+  "name": "semen-roman-romanovych-02"
+ },
+ "/sites/default/files/certif/certif_semenrr_03.jpg": {
+  "kind": "certificates",
+  "name": "semen-roman-romanovych-03"
+ },
+ "/sites/default/files/certif/certif_semenrr_04.jpg": {
+  "kind": "certificates",
+  "name": "semen-roman-romanovych-04"
+ },
+ "/sites/default/files/doctor-mainphoto/papka-oksana-m01.jpg": {
+  "kind": "doctors",
+  "name": "papka-oksana-mihajlivna"
+ },
+ "/sites/default/files/certif/certif_papka_01.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-01"
+ },
+ "/sites/default/files/certif/certif_papka_02.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-02"
+ },
+ "/sites/default/files/certif/certif_papka_03.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-03"
+ },
+ "/sites/default/files/certif/certif_papka_04.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-04"
+ },
+ "/sites/default/files/certif/certif_papka_05.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-05"
+ },
+ "/sites/default/files/certif/certif_papka_06.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-06"
+ },
+ "/sites/default/files/certif/certif_papka_07.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-07"
+ },
+ "/sites/default/files/certif/certif_papka_08.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-08"
+ },
+ "/sites/default/files/certif/certif_papka_09.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-09"
+ },
+ "/sites/default/files/certif/certif_papka_10.jpg": {
+  "kind": "certificates",
+  "name": "papka-oksana-mihajlivna-10"
+ },
+ "/sites/default/files/doctor-mainphoto/kolos-andrii-m01.jpg": {
+  "kind": "doctors",
+  "name": "kolos-andriy"
+ },
+ "/sites/default/files/certif/certif_kolos_01.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-01"
+ },
+ "/sites/default/files/certif/certif_kolos_02.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-02"
+ },
+ "/sites/default/files/certif/certif_kolos_03.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-03"
+ },
+ "/sites/default/files/certif/certif_kolos_04.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-04"
+ },
+ "/sites/default/files/certif/certif_kolos_05.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-05"
+ },
+ "/sites/default/files/certif/certif_kolos_07.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-06"
+ },
+ "/sites/default/files/certif/certif_kolos_08.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-07"
+ },
+ "/sites/default/files/certif/certif_kolos_09.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-08"
+ },
+ "/sites/default/files/certif/certif_kolos_09_0.jpg": {
+  "kind": "certificates",
+  "name": "kolos-andriy-09"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_01.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-01"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_02.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-02"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_03.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-03"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_04.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-04"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_05.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-05"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_06.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-06"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_07.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-07"
+ },
+ "/sites/default/files/certif/certif_jacyshyn_08.jpg": {
+  "kind": "certificates",
+  "name": "yacyshyn-volodymyr-lyubomyrovych-08"
+ },
+ "/sites/default/files/2023-03/kunovska_0.jpg": {
+  "kind": "team",
+  "name": "mysko"
+ },
+ "/sites/default/files/2023-03/nalyvajko_0.jpg": {
+  "kind": "team",
+  "name": "nalyvajko"
+ },
+ "/sites/default/files/2023-03/novohatko_0.jpg": {
+  "kind": "team",
+  "name": "novohatko"
+ },
+ "/sites/default/files/2023-03/shvaguliak_0.jpg": {
+  "kind": "team",
+  "name": "shvahuliak"
+ },
+ "/sites/default/files/2023-03/jartys_0.jpg": {
+  "kind": "team",
+  "name": "jartys"
+ },
+ "/sites/default/files/case/case4_before1.jpg": {
+  "kind": "cases",
+  "name": "case4-1-before"
+ },
+ "/sites/default/files/case/case3_after1_0.jpg": {
+  "kind": "cases",
+  "name": "case4-1-after"
+ },
+ "/sites/default/files/case/case3_before1.jpg": {
+  "kind": "cases",
+  "name": "case3-1-before"
+ },
+ "/sites/default/files/case/case3_after1.jpg": {
+  "kind": "cases",
+  "name": "case3-1-after"
+ },
+ "/sites/default/files/case/case3_before2.jpg": {
+  "kind": "cases",
+  "name": "case3-2-before"
+ },
+ "/sites/default/files/case/case3_after2.jpg": {
+  "kind": "cases",
+  "name": "case3-2-after"
+ },
+ "/sites/default/files/case/case2_before1.jpg": {
+  "kind": "cases",
+  "name": "case2-1-before"
+ },
+ "/sites/default/files/case/case2_after1.jpg": {
+  "kind": "cases",
+  "name": "case2-1-after"
+ },
+ "/sites/default/files/case/case2_before2.jpg": {
+  "kind": "cases",
+  "name": "case2-2-before"
+ },
+ "/sites/default/files/case/case2_after2.jpg": {
+  "kind": "cases",
+  "name": "case2-2-after"
+ },
+ "/sites/default/files/case/case1_before01.jpg": {
+  "kind": "cases",
+  "name": "case1-1-before"
+ },
+ "/sites/default/files/case/case1_after1.jpg": {
+  "kind": "cases",
+  "name": "case1-1-after"
+ },
+ "/sites/default/files/case/case1_before02.jpg": {
+  "kind": "cases",
+  "name": "case1-2-before"
+ },
+ "/sites/default/files/case/case1_after2.jpg": {
+  "kind": "cases",
+  "name": "case1-2-after"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-018.jpg": {
+  "kind": "gallery",
+  "name": "komanda-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-019.jpg": {
+  "kind": "gallery",
+  "name": "komanda-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-017.jpg": {
+  "kind": "gallery",
+  "name": "komanda-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-016.jpg": {
+  "kind": "gallery",
+  "name": "komanda-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-021.jpg": {
+  "kind": "gallery",
+  "name": "komanda-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-015.jpg": {
+  "kind": "gallery",
+  "name": "komanda-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-014.jpg": {
+  "kind": "gallery",
+  "name": "komanda-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-020.jpg": {
+  "kind": "gallery",
+  "name": "komanda-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-013.jpg": {
+  "kind": "gallery",
+  "name": "komanda-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-012.jpg": {
+  "kind": "gallery",
+  "name": "komanda-10"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-011.jpg": {
+  "kind": "gallery",
+  "name": "komanda-11"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-010.jpg": {
+  "kind": "gallery",
+  "name": "komanda-12"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-009.jpg": {
+  "kind": "gallery",
+  "name": "komanda-13"
+ },
+ "/sites/default/files/imageaccess_photogallery/komanda-008.jpg": {
+  "kind": "gallery",
+  "name": "komanda-14"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-026.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/7Jule2026_Stomatprofy_0164.JPG": {
+  "kind": "gallery",
+  "name": "implantaciya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-025.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/7Jule2026_Stomatprofy_0191.JPG": {
+  "kind": "gallery",
+  "name": "implantaciya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-024.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-023.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-022.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-020.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-001.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-002.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-10"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-003.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-11"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-004.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-12"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-005.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-13"
+ },
+ "/sites/default/files/imageaccess_photogallery/hirurgija-006.jpg": {
+  "kind": "gallery",
+  "name": "implantaciya-14"
+ },
+ "/sites/default/files/imageaccess_photogallery/15Jule2026_Stomatprofy_0083.JPG": {
+  "kind": "gallery",
+  "name": "endodontiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-038.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-036.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-037.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-035.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-005.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-008.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-010.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-011.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-012.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-10"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-013.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-11"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-014.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-12"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-015.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-13"
+ },
+ "/sites/default/files/imageaccess_photogallery/endodontija-016.jpg": {
+  "kind": "gallery",
+  "name": "endodontiya-14"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-025.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-024.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/15Jule2026_Stomatprofy_0058.JPG": {
+  "kind": "gallery",
+  "name": "ortodontiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-023.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-022.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-001.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-002.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-003.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-004.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-005.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-10"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-006.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-11"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-007.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-12"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-008.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-13"
+ },
+ "/sites/default/files/imageaccess_photogallery/ortodontija-010.jpg": {
+  "kind": "gallery",
+  "name": "ortodontiya-14"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-015.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-017.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-016.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-001.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-002.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-003.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-004.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-005.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-006.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-007.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-10"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-008.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-11"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-009.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-12"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-010.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-13"
+ },
+ "/sites/default/files/imageaccess_photogallery/terapevtychna-stomatologiya-011.jpg": {
+  "kind": "gallery",
+  "name": "terapevtychna-stomatologiya-14"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-018.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-019.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-021.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-005.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-006.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-007.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-010.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-012.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-08"
+ },
+ "/sites/default/files/imageaccess_photogallery/protezuvannja-013.jpg": {
+  "kind": "gallery",
+  "name": "protezuvannya-09"
+ },
+ "/sites/default/files/imageaccess_photogallery/estetychna-stomatologija-004.jpg": {
+  "kind": "gallery",
+  "name": "estetychna-stomatologiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/estetychna-stomatologija-001.jpg": {
+  "kind": "gallery",
+  "name": "estetychna-stomatologiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/estetychna-stomatologija-002.jpg": {
+  "kind": "gallery",
+  "name": "estetychna-stomatologiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/estetychna-stomatologija-003.jpg": {
+  "kind": "gallery",
+  "name": "estetychna-stomatologiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-010.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-004.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-005.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-006.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-007.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-008.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/ditjacha-stomatologija-009.jpg": {
+  "kind": "gallery",
+  "name": "dytyacha-stomatologiya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija001.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija002.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija003.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-03"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija005.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-04"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija006.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-05"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija007.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-06"
+ },
+ "/sites/default/files/imageaccess_photogallery/gnatologija008.jpg": {
+  "kind": "gallery",
+  "name": "gnatologiya-07"
+ },
+ "/sites/default/files/imageaccess_photogallery/paradontologija-001.jpg": {
+  "kind": "gallery",
+  "name": "parodontologiya-01"
+ },
+ "/sites/default/files/imageaccess_photogallery/paradontologija-002.jpg": {
+  "kind": "gallery",
+  "name": "parodontologiya-02"
+ },
+ "/sites/default/files/imageaccess_photogallery/paradontologija-003.jpg": {
+  "kind": "gallery",
+  "name": "parodontologiya-03"
+ },
+ "/sites/default/files/2025-07/slide2-1.jpg": {
+  "kind": "hero",
+  "name": "slide-1"
+ },
+ "/sites/default/files/2025-07/slide2-2.jpg": {
+  "kind": "hero",
+  "name": "slide-2"
+ },
+ "/sites/default/files/2025-07/slide2-3.jpg": {
+  "kind": "hero",
+  "name": "slide-3"
+ },
+ "/sites/default/files/2025-07/slide2-4.jpg": {
+  "kind": "hero",
+  "name": "slide-4"
+ },
+ "/sites/default/files/2025-07/slide2-5.jpg": {
+  "kind": "hero",
+  "name": "slide-5"
+ },
+ "/sites/default/files/2025-07/slide2-6.jpg": {
+  "kind": "hero",
+  "name": "slide-6"
+ },
+ "/sites/default/files/2025-08/slide10_3.jpg": {
+  "kind": "hero",
+  "name": "slide-7"
+ },
+ "/sites/default/files/2023-03/slide6.jpg": {
+  "kind": "hero",
+  "name": "slide-8"
+ },
+ "/sites/default/files/2023-03/slide5.jpg": {
+  "kind": "hero",
+  "name": "slide-9"
+ },
+ "/sites/default/files/2023-03/slide4.jpg": {
+  "kind": "hero",
+  "name": "slide-10"
+ }
+}

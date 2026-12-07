@@ -1,0 +1,130 @@
+---
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import type { Doctor } from '../lib/data';
+import { doctorUrl, docName } from '../lib/data';
+
+interface Props {
+  doctor: Doctor;
+  index?: number;
+  sizes?: string;
+}
+const { doctor: d, index = 0, sizes = '(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 290px' } = Astro.props;
+const n = docName(d);
+const years = new Date().getFullYear() - d.since;
+---
+
+<article class="dcard" data-reveal style={`--d:${(index % 4) * 0.06}s`}>
+  <a href={doctorUrl(d.slug)} class="dcard__link" aria-label={`${d.name} — ${d.title}`}>
+    <div class="dcard__photo">
+      {
+        d.photo ? (
+          <Img src={d.photo} alt={d.name} sizes={sizes} max={960} />
+        ) : (
+          <div class="dcard__placeholder" aria-hidden="true">
+            <Icon name="crown" />
+          </div>
+        )
+      }
+      {d.badges[0] && <span class="dcard__badge">{d.badges[0]}</span>}
+    </div>
+    <div class="dcard__body">
+      <h3 class="dcard__name">
+        <span>{n.last}</span>
+        {n.first}
+        {n.middle}
+      </h3>
+      <p class="dcard__role">{d.title}</p>
+      <p class="dcard__meta">
+        {d.slug === 'yacyshyn-volodymyr-lyubomyrovych' ? `Співпраця з клінікою з ${d.since}` : `У «Стоматпрофі» з ${d.since} року`}
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .dcard {
+    height: 100%;
+  }
+  .dcard__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .dcard__link:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .dcard__photo {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sand), var(--sand-2));
+  }
+  .dcard__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    transition: transform 0.8s var(--ease);
+  }
+  .dcard__link:hover .dcard__photo :global(img) {
+    transform: scale(1.04);
+  }
+  .dcard__placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--wine-200);
+  }
+  .dcard__placeholder :global(.icon) {
+    width: 72px;
+    height: 72px;
+    stroke-width: 1;
+  }
+  .dcard__badge {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.8rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(6px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--wine-800);
+  }
+  .dcard__body {
+    padding: 1.1rem 1.2rem 1.3rem;
+  }
+  .dcard__name {
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .dcard__name span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  .dcard__role {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wine-700);
+  }
+  .dcard__meta {
+    margin: 0.2rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>

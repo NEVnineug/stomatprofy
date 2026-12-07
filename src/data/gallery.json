@@ -1,0 +1,162 @@
+[
+ {
+  "id": "komanda",
+  "title": "Команда і обладнання",
+  "images": [
+   "/img/gallery/komanda-01",
+   "/img/gallery/komanda-02",
+   "/img/gallery/komanda-03",
+   "/img/gallery/komanda-04",
+   "/img/gallery/komanda-05",
+   "/img/gallery/komanda-06",
+   "/img/gallery/komanda-07",
+   "/img/gallery/komanda-08",
+   "/img/gallery/komanda-09",
+   "/img/gallery/komanda-10",
+   "/img/gallery/komanda-11",
+   "/img/gallery/komanda-12",
+   "/img/gallery/komanda-13",
+   "/img/gallery/komanda-14"
+  ]
+ },
+ {
+  "id": "implantaciya",
+  "title": "Імплантація",
+  "images": [
+   "/img/gallery/implantaciya-01",
+   "/img/gallery/implantaciya-02",
+   "/img/gallery/implantaciya-03",
+   "/img/gallery/implantaciya-04",
+   "/img/gallery/implantaciya-05",
+   "/img/gallery/implantaciya-06",
+   "/img/gallery/implantaciya-07",
+   "/img/gallery/implantaciya-08",
+   "/img/gallery/implantaciya-09",
+   "/img/gallery/implantaciya-10",
+   "/img/gallery/implantaciya-11",
+   "/img/gallery/implantaciya-12",
+   "/img/gallery/implantaciya-13",
+   "/img/gallery/implantaciya-14"
+  ]
+ },
+ {
+  "id": "endodontiya",
+  "title": "Ендодонтія",
+  "images": [
+   "/img/gallery/endodontiya-01",
+   "/img/gallery/endodontiya-02",
+   "/img/gallery/endodontiya-03",
+   "/img/gallery/endodontiya-04",
+   "/img/gallery/endodontiya-05",
+   "/img/gallery/endodontiya-06",
+   "/img/gallery/endodontiya-07",
+   "/img/gallery/endodontiya-08",
+   "/img/gallery/endodontiya-09",
+   "/img/gallery/endodontiya-10",
+   "/img/gallery/endodontiya-11",
+   "/img/gallery/endodontiya-12",
+   "/img/gallery/endodontiya-13",
+   "/img/gallery/endodontiya-14"
+  ]
+ },
+ {
+  "id": "ortodontiya",
+  "title": "Ортодонтія",
+  "images": [
+   "/img/gallery/ortodontiya-01",
+   "/img/gallery/ortodontiya-02",
+   "/img/gallery/ortodontiya-03",
+   "/img/gallery/ortodontiya-04",
+   "/img/gallery/ortodontiya-05",
+   "/img/gallery/ortodontiya-06",
+   "/img/gallery/ortodontiya-07",
+   "/img/gallery/ortodontiya-08",
+   "/img/gallery/ortodontiya-09",
+   "/img/gallery/ortodontiya-10",
+   "/img/gallery/ortodontiya-11",
+   "/img/gallery/ortodontiya-12",
+   "/img/gallery/ortodontiya-13",
+   "/img/gallery/ortodontiya-14"
+  ]
+ },
+ {
+  "id": "terapevtychna-stomatologiya",
+  "title": "Терапія",
+  "images": [
+   "/img/gallery/terapevtychna-stomatologiya-01",
+   "/img/gallery/terapevtychna-stomatologiya-02",
+   "/img/gallery/terapevtychna-stomatologiya-03",
+   "/img/gallery/terapevtychna-stomatologiya-04",
+   "/img/gallery/terapevtychna-stomatologiya-05",
+   "/img/gallery/terapevtychna-stomatologiya-06",
+   "/img/gallery/terapevtychna-stomatologiya-07",
+   "/img/gallery/terapevtychna-stomatologiya-08",
+   "/img/gallery/terapevtychna-stomatologiya-09",
+   "/img/gallery/terapevtychna-stomatologiya-10",
+   "/img/gallery/terapevtychna-stomatologiya-11",
+   "/img/gallery/terapevtychna-stomatologiya-12",
+   "/img/gallery/terapevtychna-stomatologiya-13",
+   "/img/gallery/terapevtychna-stomatologiya-14"
+  ]
+ },
+ {
+  "id": "protezuvannya",
+  "title": "Протезування",
+  "images": [
+   "/img/gallery/protezuvannya-01",
+   "/img/gallery/protezuvannya-02",
+   "/img/gallery/protezuvannya-03",
+   "/img/gallery/protezuvannya-04",
+   "/img/gallery/protezuvannya-05",
+   "/img/gallery/protezuvannya-06",
+   "/img/gallery/protezuvannya-07",
+   "/img/gallery/protezuvannya-08",
+   "/img/gallery/protezuvannya-09"
+  ]
+ },
+ {
+  "id": "estetychna-stomatologiya",
+  "title": "Естетика",
+  "images": [
+   "/img/gallery/estetychna-stomatologiya-01",
+   "/img/gallery/estetychna-stomatologiya-02",
+   "/img/gallery/estetychna-stomatologiya-03",
+   "/img/gallery/estetychna-stomatologiya-04"
+  ]
+ },
+ {
+  "id": "dytyacha-stomatologiya",
+  "title": "Дитяча",
+  "images": [
+   "/img/gallery/dytyacha-stomatologiya-01",
+   "/img/gallery/dytyacha-stomatologiya-02",
+   "/img/gallery/dytyacha-stomatologiya-03",
+   "/img/gallery/dytyacha-stomatologiya-04",
+   "/img/gallery/dytyacha-stomatologiya-05",
+   "/img/gallery/dytyacha-stomatologiya-06",
+   "/img/gallery/dytyacha-stomatologiya-07"
+  ]
+ },
+ {
+  "id": "gnatologiya",
+  "title": "Гнатологія",
+  "images": [
+   "/img/gallery/gnatologiya-01",
+   "/img/gallery/gnatologiya-02",
+   "/img/gallery/gnatologiya-03",
+   "/img/gallery/gnatologiya-04",
+   "/img/gallery/gnatologiya-05",
+   "/img/gallery/gnatologiya-06",
+   "/img/gallery/gnatologiya-07"
+  ]
+ },
+ {
+  "id": "parodontologiya",
+  "title": "Пародонтологія",
+  "images": [
+   "/img/gallery/parodontologiya-01",
+   "/img/gallery/parodontologiya-02",
+   "/img/gallery/parodontologiya-03"
+  ]
+ }
+]

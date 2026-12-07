@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import MobileBar from '../components/MobileBar.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { clinic } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+  footerCta?: boolean;
+}
+const { title, description, image = '/img/hero/slide-4-1400.webp', jsonLd = [], noindex = false, footerCta = true } = Astro.props;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const fullTitle = title.includes('Стоматпрофі') ? title : `${title} — Стоматпрофі, Львів`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': `${site}/#clinic`,
+  name: 'Стоматологічна клініка «Стоматпрофі»',
+  alternateName: 'Stomatprofy',
+  url: `${site}/`,
+  image: `${site}/img/hero/slide-4-1400.webp`,
+  logo: `${site}/favicon.svg`,
+  telephone: clinic.phones.map((p) => p.href.replace('tel:', '')),
+  email: clinic.email,
+  foundingDate: String(clinic.founded),
+  priceRange: '₴₴',
+  currenciesAccepted: 'UAH',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'вул. Дорошенка, 31',
+    addressLocality: 'Львів',
+    postalCode: clinic.postal,
+    addressCountry: 'UA',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: clinic.geo.lat, longitude: clinic.geo.lng },
+  hasMap: clinic.mapsPlace,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '20:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
+  ],
+  sameAs: [clinic.socials.instagram, clinic.socials.facebook],
+};
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fbf8f4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Стоматпрофі" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site + image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Перейти до вмісту</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer cta={footerCta} />
+    <MobileBar />
+    <BookingDialog />
+    <Lightbox />
+    <script>
+      // Reveal-on-scroll
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add('is-in');
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

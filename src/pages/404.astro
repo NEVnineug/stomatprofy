@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { clinic, nav } from '../config';
+const links = nav.filter((n) => n.href !== '/pro-kliniku/');
+---
+
+<Base title="Сторінку не знайдено" description="Запитувану сторінку не знайдено." noindex>
+  <section class="section nf">
+    <div class="container nf__inner">
+      <div class="nf__code" aria-hidden="true">4<span>0</span>4</div>
+      <h1>Такої сторінки <em>немає</em></h1>
+      <p class="lead">Можливо, посилання застаріло після оновлення сайту. Ось куди можна перейти:</p>
+      <nav class="nf__links" aria-label="Розділи сайту">
+        <a href="/">Головна</a>
+        {links.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/pro-kliniku/">Про клініку</a>
+      </nav>
+      <div class="nf__cta">
+        <button type="button" class="btn" data-book>Записатися на прийом</button>
+        <a href={clinic.phones[1].href} class="btn btn--ghost"><Icon name="phone" />{clinic.phones[1].label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf__inner {
+    text-align: center;
+    max-width: 760px;
+  }
+  .nf__code {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 4rem + 10vw, 12rem);
+    line-height: 1;
+    color: var(--wine-700);
+  }
+  .nf__code span {
+    font-style: italic;
+    color: var(--wine-200);
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+  .nf__links a {
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nf__links a:hover {
+    border-color: var(--wine-600);
+  }
+  .nf__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+</style>

@@ -1,0 +1,252 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import type { Case } from '../lib/data';
+import { doctorBySlug, doctorUrl, serviceBySlug, serviceUrl } from '../lib/data';
+
+interface Props {
+  item: Case;
+  layout?: 'wide' | 'card';
+  headingLevel?: 'h2' | 'h3';
+}
+const { item: c, layout = 'wide', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const docs = c.doctors.map(doctorBySlug);
+---
+
+<article class:list={['case', `case--${layout}`]} id={c.id} data-reveal>
+  <div class="case__media">
+    <BeforeAfter before={c.pairs[0].before} after={c.pairs[0].after} label={c.title} />
+    {
+      layout === 'wide' && c.pairs.length > 1 && (
+        <div class="case__thumbs">
+          {c.pairs.slice(1).map((p, i) => (
+            <>
+              <a href={`${p.before}-1200.webp`} data-lightbox={c.id} data-caption={`До лікування — ${c.title}`} class="case__thumb">
+                <Img src={p.before} alt="" sizes="160px" max={640} />
+                <span>До</span>
+              </a>
+              <a href={`${p.after}-1200.webp`} data-lightbox={c.id} data-caption={`Після лікування — ${c.title}`} class="case__thumb">
+                <Img src={p.after} alt="" sizes="160px" max={640} />
+                <span>Після</span>
+              </a>
+            </>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <div class="case__body">
+    <div class="case__tags">
+      {c.services.map((s) => <a href={serviceUrl(s)} class="chip">{serviceBySlug(s).name}</a>)}
+      {c.duration && <span class="chip chip--line"><Icon name="clock" />{c.duration}</span>}
+    </div>
+    <H class="case__title">{c.title}</H>
+    <dl class="case__dl">
+      <div>
+        <dt>Пацієнт</dt>
+        <dd>{c.patient}</dd>
+      </div>
+      <div>
+        <dt>Запит</dt>
+        <dd>{c.problem}</dd>
+      </div>
+      {
+        layout === 'wide' && (
+          <div>
+            <dt>Лікування</dt>
+            <dd>
+              <ul class="case__list">
+                {c.treatment.map((t) => (
+                  <li>
+                    <Icon name="check" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Результат</dt>
+        <dd>{c.result}</dd>
+      </div>
+    </dl>
+    <div class="case__docs">
+      {
+        docs.map((d) => (
+          <a href={doctorUrl(d.slug)} class="case__doc">
+            <Img src={d.photo} alt="" sizes="40px" max={480} />
+            <span>
+              <b>{d.short}</b>
+              <small>{d.title}</small>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .case {
+    display: grid;
+    gap: clamp(1.4rem, 1rem + 2vw, 3rem);
+    align-items: start;
+  }
+  .case--wide {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .case--card {
+    padding: 1rem 1rem 1.4rem;
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+    gap: 1.2rem;
+  }
+  .case--card .case__body {
+    padding: 0 0.4rem;
+  }
+  @media (max-width: 900px) {
+    .case--wide {
+      grid-template-columns: 1fr;
+    }
+  }
+  .case__thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+  .case__thumb {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+  }
+  .case__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+  .case__thumb:hover :global(img) {
+    transform: scale(1.06);
+  }
+  .case__thumb span {
+    position: absolute;
+    left: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: rgb(20 10 12 / 0.55);
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .case__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .case__tags a {
+    text-decoration: none;
+  }
+  .case__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-2xl);
+  }
+  .case--card .case__title {
+    font-size: var(--fs-xl);
+  }
+  .case__dl {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.3rem 0 0;
+  }
+  .case__dl > div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .case__dl dt {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 0.15rem;
+  }
+  .case__dl dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 480px) {
+    .case__dl > div {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+  .case__list {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .case__list li {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .case__list :global(.icon) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--wine-700);
+  }
+  .case__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  .case__doc {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+    border-radius: 999px;
+    background: var(--sand);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .case__doc:hover {
+    background: var(--sand-2);
+  }
+  .case__doc :global(img) {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .case__doc span {
+    display: grid;
+    line-height: 1.2;
+  }
+  .case__doc b {
+    font-size: 0.88rem;
+  }
+  .case__doc small {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

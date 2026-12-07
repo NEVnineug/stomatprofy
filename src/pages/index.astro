@@ -1,0 +1,1072 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import CaseCard from '../components/CaseCard.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { services, doctors, caseById, assistants, serviceBySlug, formatPrice, doctorBySlug, doctorUrl, plural } from '../lib/data';
+import { clinic, yearsOfWork } from '../config';
+import { generalFaq } from '../lib/faq';
+
+const years = yearsOfWork();
+const lead = doctorBySlug('olekshii-petro-vasylovych');
+
+// Popular prices (taken from the clinic's price list).
+const popular = [
+  ['estetychna-stomatolohiia', '277'],
+  ['estetychna-stomatolohiia', '34'],
+  ['endodontiia', '150'],
+  ['implantatsiia-kistkova-plastyka', '285'],
+  ['protezuvannia', '80'],
+  ['ortodontiia', '178'],
+  ['dytjacha-stomatologija', '40'],
+  ['hnatolohiia', '229'],
+].map(([slug, code]) => {
+  const s = serviceBySlug(slug);
+  for (const g of s.prices)
+    for (const it of g.items) {
+      if (it.code === code) return { s, name: it.name, price: it.price };
+      for (const c of it.children ?? []) if (c.code === code) return { s, name: `${it.name.replace(/^Встановлення двоетапного /, 'Імплантат ').replace('імплантата ', '')}, ${c.name}`, price: c.price };
+    }
+  throw new Error('price not found ' + slug + code);
+});
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: generalFaq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  })),
+};
+---
+
+<Base
+  title="Стоматпрофі — сучасна стоматологія у Львові з командним підходом"
+  description={`Стоматологічна клініка «Стоматпрофі» у Львові з ${clinic.founded} року. Імплантація, протезування, ендодонтія під мікроскопом, ортодонтія, естетика та дитяча стоматологія. Команда з 12 фахівців, д.м.н. у складі.`}
+  jsonLd={[faqLd]}
+  footerCta={false}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <span class="eyebrow" data-reveal>Стоматологічна клініка у Львові · з {clinic.founded} року</span>
+        <h1 class="hero__title" data-reveal style="--d:.05s">
+          Стоматологія, де над вашою усмішкою працює <em>команда</em>
+        </h1>
+        <p class="lead hero__lead" data-reveal style="--d:.1s">
+          Хірург, ортопед, ортодонт, ендодонт і гнатолог разом складають план лікування — щоб результат був
+          передбачуваним і стабільним роками.
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.15s">
+          <button type="button" class="btn" data-book><Icon name="calendar" />Записатися на консультацію</button>
+          <a href="/finansy/tsiny/" class="btn btn--ghost">Ціни на послуги</a>
+        </div>
+        <ul class="hero__trust" data-reveal style="--d:.2s">
+          <li><Icon name="check-circle" />Консультація — від 1 000 грн</li>
+          <li><Icon name="check-circle" />Працюємо зі страховими (ДМС)</li>
+          <li><Icon name="check-circle" />Рентген і томографія на місці</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" data-reveal style="--d:.1s">
+        <div class="hero__img">
+          <Img src="/img/hero/portrait" alt="Лікар пояснює план лікування на комп’ютерній томограмі" eager sizes="(max-width: 960px) 100vw, 40vw" />
+        </div>
+        <a href={doctorUrl(lead.slug)} class="hero__float hero__float--doc">
+          <Img src={lead.photo} alt="" sizes="56px" max={480} />
+          <span>
+            <b>Олекшій Петро Васильович</b>
+            <small>Хірург, доктор медичних наук, співзасновник</small>
+          </span>
+        </a>
+        <div class="hero__float hero__float--years">
+          <b>{years}</b>
+          <span>{plural(years, 'рік', 'роки', 'років')}<br />лікуємо Львів</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Клініка в цифрах">
+    <div class="container stats__grid">
+      <div class="stats__item" data-reveal>
+        <b>{clinic.founded}</b>
+        <span>рік заснування клініки</span>
+      </div>
+      <div class="stats__item" data-reveal style="--d:.06s">
+        <b>{doctors.length}</b>
+        <span>лікарів і технік у команді</span>
+      </div>
+      <div class="stats__item" data-reveal style="--d:.12s">
+        <b>{services.length}</b>
+        <span>напрямків стоматології</span>
+      </div>
+      <div class="stats__item" data-reveal style="--d:.18s">
+        <b>2 зміни</b>
+        <span>прийом з 9:00 до 20:00 у будні</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="poslugy">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Напрямки лікування</span>
+          <h2>Усі напрямки стоматології — <em>в одній команді</em></h2>
+        </div>
+        <a href="/napriamky/" class="link-arrow">Детальніше про послуги <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4 grid--svc">
+        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY AFTER OTHER CLINICS -->
+  <section class="section section--dark why">
+    <div class="container why__grid">
+      <div class="why__intro" data-reveal>
+        <span class="eyebrow">Чесна статистика</span>
+        <h2 class="h-2">Чому пацієнти приходять до нас <em>після інших клінік?</em></h2>
+        <div class="why__stat">
+          <b>≈50%</b>
+          <p>
+            пацієнтів, які звертаються до нас, нещодавно пройшли серйозне лікування в інших клініках — але відчувають
+            дискомфорт або незадоволені результатом.
+          </p>
+        </div>
+      </div>
+      <div class="why__compare">
+        <div class="why__col" data-reveal style="--d:.05s">
+          <h3>Що зазвичай іде не так</h3>
+          <ul>
+            <li><Icon name="close" /><span><b>Недостатнє обстеження.</b> Лікування починають, не маючи повної картини.</span></li>
+            <li><Icon name="close" /><span><b>Поспіх і обмеження в часі.</b> Складні етапи стискають у кілька візитів.</span></li>
+            <li><Icon name="close" /><span><b>Лікування без плану.</b> Кожну проблему вирішують окремо, без зв’язку з іншими.</span></li>
+          </ul>
+        </div>
+        <div class="why__col why__col--ours" data-reveal style="--d:.12s">
+          <h3>Як працюємо ми</h3>
+          <ul>
+            <li><Icon name="check" /><span><b>Повна діагностика:</b> томографія, фотодокументація, моделі в артикуляторі.</span></li>
+            <li><Icon name="check" /><span><b>Час на кожен етап</b> — стільки, скільки потребує клінічний випадок.</span></li>
+            <li><Icon name="check" /><span><b>План від команди:</b> ортопед, ортодонт та імплантолог погоджують його разом.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="section" id="pidkhid">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Командний підхід</span>
+        <h2>Як проходить лікування</h2>
+        <p class="lead">
+          Невелику проблему, як-от карієс, вирішує терапевт. Якщо ж ситуація складніша — відсутні зуби чи неправильний
+          прикус — на консультацію одразу запрошуються кілька фахівців.
+        </p>
+      </div>
+      <ol class="steps">
+        <li class="steps__item" data-reveal>
+          <span class="steps__num">01</span>
+          <Icon name="scan" class="steps__icon" />
+          <h3>Консультація та діагностика</h3>
+          <p>Огляд, рентген або томографія GENDEX, фотодокументація, за потреби — діагностичні моделі.</p>
+        </li>
+        <li class="steps__item" data-reveal style="--d:.06s">
+          <span class="steps__num">02</span>
+          <Icon name="users" class="steps__icon" />
+          <h3>Консиліум фахівців</h3>
+          <p>Хірург, ортопед, ортодонт і технік аналізують випадок і погоджують рішення разом.</p>
+        </li>
+        <li class="steps__item" data-reveal style="--d:.12s">
+          <span class="steps__num">03</span>
+          <Icon name="file" class="steps__icon" />
+          <h3>«Дорожня карта» лікування</h3>
+          <p>Покроковий план з етапами, термінами й вартістю — з урахуванням вашого бюджету.</p>
+        </li>
+        <li class="steps__item" data-reveal style="--d:.18s">
+          <span class="steps__num">04</span>
+          <Icon name="microscope" class="steps__icon" />
+          <h3>Лікування</h3>
+          <p>Цифрові технології, мікроскоп, сучасні матеріали. За потреби — з анестезіологом.</p>
+        </li>
+        <li class="steps__item" data-reveal style="--d:.24s">
+          <span class="steps__num">05</span>
+          <Icon name="shield" class="steps__icon" />
+          <h3>Підтримка результату</h3>
+          <p>Планові огляди: гігієна, стан ясен, контроль оклюзії — запорука позитивного прогнозу.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section section--sand team" id="komanda">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Наша команда</span>
+          <h2>Лікарі, які <em>знають свою справу</em></h2>
+          <p class="lead">
+            Терапія, хірургія, ортопедія, ортодонтія, ендодонтія та гнатологія. Частина команди працює разом з 1995 року —
+            інші пройшли інтернатуру вже тут, у «Стоматпрофі».
+          </p>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" class="carousel-btn" data-carousel-prev="team" aria-label="Попередні лікарі"><Icon name="arrow-left" /></button>
+          <button type="button" class="carousel-btn" data-carousel-next="team" aria-label="Наступні лікарі"><Icon name="arrow" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel" data-carousel="team">
+      <ul class="carousel__track">
+        {doctors.filter((d) => d.photo).map((d, i) => <li><DoctorCard doctor={d} index={i} /></li>)}
+      </ul>
+    </div>
+    <div class="container team__foot">
+      <a href="/spetsialisty/" class="btn btn--ghost">Уся команда та асистенти <Icon name="arrow" /></a>
+      <span class="muted">+ {assistants.length} асистентів, які допомагають лікарям щодня</span>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section" id="rezultaty">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Клінічні випадки</span>
+          <h2>Результати, які <em>говорять самі</em></h2>
+          <p class="lead">Перетягніть повзунок, щоб порівняти «до» і «після».</p>
+        </div>
+        <a href="/cases/" class="link-arrow">Усі кейси <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--2">
+        <CaseCard item={caseById('case2')} layout="card" />
+        <CaseCard item={caseById('case3')} layout="card" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section class="section section--white tech">
+    <div class="container tech__grid">
+      <div class="tech__media" data-reveal>
+        <Img src="/img/gallery/komanda-14" alt="Лікування під стоматологічним мікроскопом" sizes="(max-width: 900px) 100vw, 40vw" class="tech__img tech__img--a" />
+        <Img src="/img/gallery/komanda-08" alt="Аналіз комп’ютерної томограми" sizes="(max-width: 900px) 50vw, 20vw" class="tech__img tech__img--b" />
+      </div>
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">Обладнання і технології</span>
+          <h2>Працюємо з <em>точними даними</em>, а не з припущеннями</h2>
+          <p class="lead">В основу обладнання клініки покладено принцип цифрових технологій — це дає змогу планувати лікування точно й прогнозовано.</p>
+        </div>
+        <ul class="tech__list">
+          <li data-reveal><Icon name="microscope" /><span><b>Стоматологічний мікроскоп</b>Лікування каналів і складні маніпуляції під збільшенням.</span></li>
+          <li data-reveal style="--d:.05s"><Icon name="x-ray" /><span><b>Томограф GENDEX</b>3D-діагностика зубощелепної системи на місці.</span></li>
+          <li data-reveal style="--d:.1s"><Icon name="scan" /><span><b>Внутрішньоротовий сканер</b>Цифрові відбитки без неприємних мас.</span></li>
+          <li data-reveal style="--d:.15s"><Icon name="jaw" /><span><b>Артикулятор і лицьова дуга</b>Моделювання рухів щелепи для точних конструкцій.</span></li>
+          <li data-reveal style="--d:.2s"><Icon name="implant" /><span><b>Навігаційні шаблони</b>Точне позиціонування імплантатів.</span></li>
+          <li data-reveal style="--d:.25s"><Icon name="laser" /><span><b>Лазер</b>Корекція ясен і лікування пародонтальних кишень.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section section--sand prices">
+    <div class="container prices__grid">
+      <div class="prices__intro">
+        <div class="section-head">
+          <span class="eyebrow">Вартість</span>
+          <h2>Прозорі ціни — <em>без сюрпризів</em></h2>
+          <p class="lead">
+            Ми не продаємо коронки чи імплантати — ми продаємо якісне лікування. Тому методи й матеріали підбираємо під
+            вашу ситуацію та бюджет.
+          </p>
+        </div>
+        <div class="insure" data-reveal>
+          <Icon name="shield" />
+          <div>
+            <b>Лікування за страховкою (ДМС)</b>
+            <p>Співпрацюємо з компаніями: {clinic.insurers.map((i) => `«${i}»`).join(', ')}.</p>
+          </div>
+        </div>
+      </div>
+      <div class="prices__card" data-reveal>
+        <ul class="prices__list">
+          {
+            popular.map((p) => (
+              <li>
+                <a href={`/napriamky/${p.s.slug}/#price`}>
+                  <span>
+                    <small>{p.s.name}</small>
+                    {p.name}
+                  </span>
+                  <b>{formatPrice(p.price)}&nbsp;грн</b>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="prices__foot">
+          <a href="/finansy/tsiny/" class="btn btn--block">Повний прайс з пошуком <Icon name="arrow" /></a>
+          <p class="muted">Ціни орієнтовні; частина з них може коливатися відповідно до курсу євро.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="section history">
+    <div class="container history__grid">
+      <div class="history__img" data-reveal>
+        <Img src="/img/hero/slide-4" alt="Команда клініки «Стоматпрофі»" sizes="(max-width: 900px) 100vw, 55vw" style="object-position: 40% 50%" />
+      </div>
+      <div class="history__text" data-reveal style="--d:.08s">
+        <span class="eyebrow">Львівська школа</span>
+        <h2 class="h-2">Львів + зуб = <em>Стоматпрофі</em></h2>
+        <p>
+          Перші відомості про кафедру зуболікування при медико-хірургічному інституті Львівського університету датуються
+          <b>1828 роком</b>. Львівська школа стоматології — найдавніша в Україні.
+        </p>
+        <p>
+          Наші фахівці, пам’ятаючи про витоки, творять нову історію — точніше, сотні історій, у яких головні (й усміхнені)
+          герої — задоволені пацієнти.
+        </p>
+        <div class="history__timeline">
+          <div><b>1828</b><span>кафедра зуболікування у Львові</span></div>
+          <div><b>{clinic.founded}</b><span>заснування «Стоматпрофі»</span></div>
+          <div><b>2025</b><span>співзасновник клініки здобув ступінь доктора медичних наук</span></div>
+        </div>
+        <a href="/pro-kliniku/" class="link-arrow">Про клініку <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--white">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Питання та відповіді</span>
+        <h2>Відповідаємо на <em>часті запитання</em></h2>
+        <p class="lead">Не знайшли відповіді? Зателефонуйте — адміністратор підкаже.</p>
+        <a href={clinic.phones[1].href} class="link-arrow"><Icon name="phone" />{clinic.phones[1].label}</a>
+      </div>
+      <Faq items={generalFaq} />
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  /* hero */
+  .hero {
+    position: relative;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 clamp(3rem, 2rem + 4vw, 5.5rem);
+    background:
+      radial-gradient(900px 500px at 100% 0%, var(--wine-50), transparent 70%),
+      radial-gradient(700px 400px at 0% 100%, var(--sand), transparent 70%);
+    overflow: hidden;
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .hero__title {
+    margin: 1.3rem 0 1.4rem;
+    font-size: var(--fs-4xl);
+    line-height: 1.04;
+  }
+  .hero__lead {
+    max-width: 50ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hero__trust :global(.icon) {
+    width: 18px;
+    height: 18px;
+    color: var(--wine-700);
+  }
+  .hero__visual {
+    position: relative;
+    padding: 0 0 2rem 2rem;
+  }
+  .hero__img {
+    position: relative;
+    aspect-ratio: 4 / 4.6;
+    border-radius: 200px 200px var(--r-xl) var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--sand-2);
+  }
+  .hero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+  }
+  .hero__float--doc {
+    left: 0;
+    bottom: 0;
+    max-width: 330px;
+    transition: transform 0.3s var(--ease);
+  }
+  .hero__float--doc:hover {
+    transform: translateY(-3px);
+  }
+  .hero__float--doc :global(img) {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .hero__float--doc span {
+    display: grid;
+    line-height: 1.3;
+  }
+  .hero__float--doc b {
+    font-size: 0.95rem;
+  }
+  .hero__float--doc small {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .hero__float--years {
+    top: 2.2rem;
+    right: -0.8rem;
+    gap: 0.7rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .hero__float--years b {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .hero__float--years span {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: rgb(255 255 255 / 0.85);
+  }
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__visual {
+      padding: 0 0 2rem;
+      max-width: 560px;
+    }
+    .hero__img {
+      aspect-ratio: 4 / 3.4;
+      border-radius: 160px 160px var(--r-xl) var(--r-xl);
+    }
+    .hero__float--years {
+      right: 0.8rem;
+      top: 1.2rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+    .hero__img {
+      border-radius: 120px 120px var(--r-lg) var(--r-lg);
+    }
+    .hero__float--doc {
+      left: 0.6rem;
+      right: 0.6rem;
+      max-width: none;
+    }
+  }
+
+  /* stats */
+  .stats {
+    border-block: 1px solid var(--line);
+    background: var(--white);
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stats__item {
+    display: grid;
+    gap: 0.2rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2.2rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    border-left: 1px solid var(--line);
+  }
+  .stats__item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .stats__item b {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-3xl);
+    line-height: 1;
+    color: var(--wine-700);
+  }
+  .stats__item span {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .stats__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats__item:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .stats__item:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  /* why */
+  .why__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .why__intro h2 {
+    margin: 1rem 0 2rem;
+  }
+  .why__stat {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+    padding: 1.4rem 1.6rem;
+    border-radius: var(--r-lg);
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .why__stat b {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem);
+    line-height: 1;
+    color: #fff;
+  }
+  .why__stat p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .why__compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .why__col {
+    padding: 1.8rem 1.6rem;
+    border-radius: var(--r-lg);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .why__col h3 {
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .why__col ul {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.78);
+  }
+  .why__col li {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .why__col li b {
+    color: #fff;
+    font-weight: 600;
+  }
+  .why__col :global(.icon) {
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    margin-top: 1px;
+  }
+  .why__col--ours {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff;
+  }
+  .why__col--ours h3 {
+    color: var(--wine-700);
+  }
+  .why__col--ours ul {
+    color: var(--ink-2);
+  }
+  .why__col--ours li b {
+    color: var(--ink);
+  }
+  .why__col--ours :global(.icon) {
+    background: var(--wine-700);
+    color: #fff;
+    stroke-width: 2.4;
+  }
+  @media (max-width: 1024px) {
+    .why__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .why__compare {
+      grid-template-columns: 1fr;
+    }
+    .why__stat {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: s;
+  }
+  .steps__item {
+    position: relative;
+    padding: 1.6rem 1.3rem 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .steps__item::after {
+    content: '';
+    position: absolute;
+    top: 2.6rem;
+    right: -1rem;
+    width: 1rem;
+    height: 1px;
+    background: var(--line-2);
+  }
+  .steps__item:last-child::after {
+    display: none;
+  }
+  .steps__num {
+    position: absolute;
+    top: 1.3rem;
+    right: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--wine-200);
+  }
+  .steps__item :global(.steps__icon) {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--wine-50);
+    color: var(--wine-700);
+  }
+  .steps__item h3 {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1.05rem;
+  }
+  .steps__item p {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  @media (max-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .steps__item::after {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* carousel */
+  .carousel-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .carousel-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .carousel-btn:hover:not([disabled]) {
+    background: var(--wine-700);
+    border-color: var(--wine-700);
+    color: #fff;
+  }
+  .carousel-btn[disabled] {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .carousel {
+    overflow: hidden;
+  }
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(250px, 22vw, 290px);
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0.5rem max(var(--gutter), calc((100vw - var(--container)) / 2)) 1.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    scrollbar-width: none;
+  }
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel__track > li {
+    scroll-snap-align: start;
+  }
+  .team__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 760px) {
+    .carousel-nav {
+      display: none;
+    }
+    .carousel__track {
+      grid-auto-columns: 74vw;
+    }
+  }
+
+  /* tech */
+  .tech__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .tech__media {
+    position: relative;
+    padding-bottom: 18%;
+  }
+  .tech__media :global(.tech__img) {
+    border-radius: var(--r-xl);
+    object-fit: cover;
+  }
+  .tech__media :global(.tech__img--a) {
+    width: 82%;
+    aspect-ratio: 4 / 5;
+  }
+  .tech__media :global(.tech__img--b) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    aspect-ratio: 1;
+    border: 8px solid var(--white);
+    box-shadow: var(--shadow);
+  }
+  .tech__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tech__list li {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .tech__list :global(.icon) {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--wine-50);
+    color: var(--wine-700);
+  }
+  .tech__list span {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .tech__list b {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    .tech__grid {
+      grid-template-columns: 1fr;
+    }
+    .tech__media {
+      max-width: 520px;
+    }
+  }
+  @media (max-width: 520px) {
+    .tech__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* prices */
+  .prices__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .insure {
+    display: flex;
+    gap: 1rem;
+    padding: 1.4rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .insure :global(.icon) {
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    color: #fff;
+  }
+  .insure p {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .prices__card {
+    border-radius: var(--r-xl);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .prices__list {
+    margin: 0;
+    padding: 0.6rem;
+    list-style: none;
+  }
+  .prices__list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .prices__list li + li a {
+    border-top: 1px solid var(--line);
+  }
+  .prices__list a:hover {
+    background: var(--paper);
+  }
+  .prices__list span {
+    display: grid;
+    font-size: 0.97rem;
+  }
+  .prices__list small {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wine-700);
+  }
+  .prices__list b {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .prices__foot {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.2rem 1.6rem 1.5rem;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .prices__foot p {
+    margin: 0;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .prices__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* history */
+  .history__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .history__img {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background: var(--sand-2);
+  }
+  .history__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .history__text h2 {
+    margin: 1rem 0 1.4rem;
+  }
+  .history__text p {
+    color: var(--ink-2);
+  }
+  .history__timeline {
+    display: grid;
+    gap: 0;
+    margin: 1.8rem 0 2rem;
+    border-left: 1px solid var(--line-2);
+  }
+  .history__timeline div {
+    position: relative;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.55rem 0 0.55rem 1.4rem;
+  }
+  .history__timeline div::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 1.05rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--wine-700);
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .history__timeline b {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--wine-700);
+  }
+  .history__timeline span {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .history__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* faq */
+  .faq-wrap {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .faq-wrap .section-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  @media (max-width: 900px) {
+    .faq-wrap {
+      grid-template-columns: 1fr;
+    }
+    .faq-wrap .section-head {
+      position: static;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((wrap) => {
+    const name = wrap.dataset.carousel;
+    const track = wrap.querySelector<HTMLElement>('.carousel__track')!;
+    const prev = document.querySelector<HTMLButtonElement>(`[data-carousel-prev="${name}"]`);
+    const next = document.querySelector<HTMLButtonElement>(`[data-carousel-next="${name}"]`);
+    const step = () => (track.firstElementChild as HTMLElement).offsetWidth + 19;
+    const update = () => {
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    update();
+  });
+</script>
