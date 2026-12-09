@@ -1,66 +1,295 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { clinic, nav } from '../config';
-const links = nav.filter((n) => n.href !== '/pro-kliniku/');
+import { clinic } from '../config';
+import { services } from '../lib/data';
+
+// A few key directions + main sections (every href exists in the site).
+const pick = ['endodontiia', 'implantatsiia-kistkova-plastyka', 'ortodontiia', 'dytjacha-stomatologija'];
+const links = [
+  { label: 'Усі послуги', href: '/napriamky/' },
+  ...pick.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean).map((s) => ({ label: s.name, href: `/napriamky/${s.slug}/` })),
+  { label: 'Лікарі', href: '/spetsialisty/' },
+  { label: 'Ціни', href: '/finansy/tsiny/' },
+  { label: 'Контакти', href: '/kontakty/' },
+];
+const phone = clinic.phones[1];
+
+/* Illustration: a patient card with the FDI dental formula (teeth 18…11 | 21…28 over 48…41 | 31…38).
+   A magnifier searches the chart for tooth № 404 — which does not exist in the formula. */
+const TOOTH =
+  'M7.6 3.2c-2.3 0-4 1.9-4 4.4 0 1.8.6 3.1 1.1 4.7.6 1.9.7 4.1 1.2 6.1.3 1.4.8 2.3 1.7 2.3 1 0 1.3-1.2 1.6-2.8.3-1.6.6-3.3 2.8-3.3s2.5 1.7 2.8 3.3c.3 1.6.6 2.8 1.6 2.8.9 0 1.4-.9 1.7-2.3.5-2 .6-4.2 1.2-6.1.5-1.6 1.1-2.9 1.1-4.7 0-2.5-1.7-4.4-4-4.4-1.8 0-2.6 1-4.4 1s-2.6-1-4.4-1Z';
+const cx = 300;
+const step = 30;
+const col = (i: number, side: -1 | 1) => cx + side * (21 + i * step); // i = 0 for the central incisor
+const rows = [
+  { y: 150, numY: 124, upper: true, quads: [[1, -1], [2, 1]] as [number, -1 | 1][] },
+  { y: 218, numY: 254, upper: false, quads: [[4, -1], [3, 1]] as [number, -1 | 1][] },
+];
+const teeth = rows.flatMap((r) =>
+  r.quads.flatMap(([q, side]) =>
+    Array.from({ length: 8 }, (_, i) => ({ n: `${q}${i + 1}`, x: col(i, side), y: r.y, numY: r.numY, upper: r.upper, molar: i >= 5 })),
+  ),
+);
 ---
 
 <Base title="Сторінку не знайдено" description="Запитувану сторінку не знайдено." noindex>
-  <section class="section nf">
-    <div class="container nf__inner">
-      <div class="nf__code" aria-hidden="true">4<span>0</span>4</div>
-      <h1>Такої сторінки <em>немає</em></h1>
-      <p class="lead">Можливо, посилання застаріло після оновлення сайту. Ось куди можна перейти:</p>
-      <nav class="nf__links" aria-label="Розділи сайту">
-        <a href="/">Головна</a>
-        {links.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href="/pro-kliniku/">Про клініку</a>
-      </nav>
-      <div class="nf__cta">
-        <button type="button" class="btn" data-book>Записатися на прийом</button>
-        <a href={clinic.phones[1].href} class="btn btn--ghost"><Icon name="phone" />{clinic.phones[1].label}</a>
+  <section class="section sp404" aria-labelledby="sp404-title">
+    <div class="container sp404__grid">
+      <div class="sp404__text">
+        <p class="eyebrow">Помилка 404</p>
+        <h1 id="sp404-title">Зуба № 404 не існує. <em>Як і цієї сторінки</em></h1>
+        <p class="lead">
+          У зубній формулі номери йдуть від 11 до 48 — і жодного 404. Схоже, посилання застаріло після оновлення сайту.
+          Оберіть потрібний розділ або запишіться на прийом — підкажемо.
+        </p>
+        <div class="sp404__cta">
+          <a href="/" class="btn"><Icon name="arrow-left" /> На головну</a>
+          <button type="button" class="btn btn--ghost" data-book><Icon name="calendar" /> Записатися на прийом</button>
+        </div>
+        <nav class="sp404__links" aria-label="Розділи сайту">
+          {links.map((l) => <a class="chip chip--line" href={l.href}>{l.label}</a>)}
+        </nav>
+        <p class="sp404__phone">
+          <Icon name="phone" />
+          <span>Зателефонуйте: <a href={phone.href}>{phone.label}</a></span>
+        </p>
+      </div>
+
+      <div class="sp404__art">
+        <svg class="sp404__svg" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="sp404Lens" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".75" />
+              <stop offset="1" stop-color="#f6e6e8" stop-opacity=".35" />
+            </linearGradient>
+          </defs>
+
+          <!-- stacked cards -->
+          <rect x="34" y="30" width="540" height="350" rx="22" fill="#ebe3d8" transform="rotate(-3 300 205)" />
+          <rect x="26" y="22" width="548" height="356" rx="22" fill="#fff" stroke="#e6ddd2" />
+          <path d="M26 44a22 22 0 0 1 22-22h504a22 22 0 0 1 22 22v34H26Z" fill="#fbf3f4" />
+          <rect x="26" y="22" width="8" height="356" fill="#761b2e" />
+          <rect x="26" y="22" width="548" height="356" rx="22" fill="none" stroke="#e6ddd2" />
+          <text x="54" y="46" class="sp404__cap">Карта пацієнта</text>
+          <text x="54" y="68" class="sp404__title">Зубна формула</text>
+          <text x="552" y="46" text-anchor="end" class="sp404__cap">Стоматпрофі</text>
+          <text x="552" y="66" text-anchor="end" class="sp404__meta">Пошук: зуб № 404</text>
+
+          <!-- quadrant cross -->
+          <path d="M60 184H540M300 108V262" stroke="#d8cdbf" stroke-width="1.5" />
+
+          <!-- teeth -->
+          {
+            teeth.map((t) => (
+              <g>
+                <g transform={`translate(${t.x} ${t.y}) ${t.upper ? 'rotate(180)' : ''} scale(${t.molar ? 1.22 : 1.05}) translate(-12 -12)`}>
+                  <path d={TOOTH} fill="#fff" stroke="#a89a8d" stroke-width="1.3" stroke-linejoin="round" />
+                </g>
+                <text x={t.x} y={t.numY} text-anchor="middle" class="sp404__n">{t.n}</text>
+              </g>
+            ))
+          }
+
+          <!-- searching magnifier -->
+          <g class="sp404__lens">
+            <circle cx="300" cy="184" r="30" fill="url(#sp404Lens)" stroke="#761b2e" stroke-width="5" />
+            <path d="M287 168a18 18 0 0 1 12-6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M321 205l22 22" stroke="#761b2e" stroke-width="10" stroke-linecap="round" />
+            <path d="M325 209l18 18" stroke="#3d0e18" stroke-width="10" stroke-linecap="round" stroke-opacity=".35" />
+          </g>
+
+          <!-- result line -->
+          <path d="M54 296H546" stroke="#e6ddd2" stroke-dasharray="3 5" />
+          <text x="54" y="328" class="sp404__cap">Результат</text>
+          <text x="54" y="354" class="sp404__res">Зуб № 404 — у формулі не знайдено</text>
+          <g transform="rotate(-8 482 334)">
+            <ellipse class="sp404__ring" cx="482" cy="334" rx="58" ry="28" pathLength="100" />
+            <text x="482" y="346" text-anchor="middle" class="sp404__hand">404?</text>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf__inner {
-    text-align: center;
-    max-width: 760px;
+  .sp404 {
+    background:
+      radial-gradient(50% 60% at 80% 40%, var(--wine-50) 0%, transparent 70%),
+      var(--paper);
+    padding-block: clamp(3rem, 2rem + 4vw, 6.5rem);
   }
-  .nf__code {
-    font-family: var(--font-display);
-    font-size: clamp(6rem, 4rem + 10vw, 12rem);
-    line-height: 1;
-    color: var(--wine-700);
+  .sp404__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+    align-items: center;
   }
-  .nf__code span {
-    font-style: italic;
-    color: var(--wine-200);
+  .sp404__text h1 {
+    font-size: var(--fs-3xl);
+    text-wrap: balance;
+    margin-top: 1rem;
   }
-  .nf__links {
+  .sp404__text h1 em {
+    display: block;
+  }
+  .sp404__text .lead {
+    margin-top: 1.1rem;
+    max-width: 54ch;
+  }
+  .sp404__cta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 2rem 0;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
   }
-  .nf__links a {
-    padding: 0.55rem 1.1rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
+  .sp404__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .sp404__links a {
+    padding: 0.5rem 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
     background: var(--white);
     text-decoration: none;
-    font-weight: 500;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
   }
-  .nf__links a:hover {
+  .sp404__links a:hover {
     border-color: var(--wine-600);
+    color: var(--wine-700);
   }
-  .nf__cta {
+  .sp404__phone {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+  .sp404__phone :global(.icon) {
+    width: 20px;
+    height: 20px;
+    color: var(--wine-700);
+    flex: none;
+  }
+  .sp404__phone a {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .sp404__svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 24px 40px rgb(40 18 22 / 0.12));
+  }
+  .sp404__cap {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--wine-700);
+  }
+  .sp404__title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+  .sp404__meta {
+    font-family: var(--font-body);
+    font-size: 12px;
+    fill: var(--muted);
+  }
+  .sp404__n {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--muted);
+  }
+  .sp404__res {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+  .sp404__hand {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 34px;
+    fill: var(--wine-700);
+  }
+  .sp404__ring {
+    fill: none;
+    stroke: var(--wine-600);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    animation: sp404Draw 6s var(--ease) infinite;
+  }
+  .sp404__lens {
+    animation: sp404Search 9s ease-in-out infinite;
+  }
+
+  @keyframes sp404Search {
+    0%,
+    100% {
+      transform: translate(-200px, -34px);
+    }
+    25% {
+      transform: translate(170px, -34px);
+    }
+    50% {
+      transform: translate(150px, 30px);
+    }
+    75% {
+      transform: translate(-180px, 30px);
+    }
+  }
+  @keyframes sp404Draw {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    30%,
+    85% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .sp404__grid {
+      grid-template-columns: 1fr;
+    }
+    .sp404__art {
+      order: -1;
+      max-width: 600px;
+    }
+  }
+  @media (max-width: 520px) {
+    .sp404__cta .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp404__ring,
+    .sp404__lens {
+      animation: none !important;
+    }
+    .sp404__ring {
+      stroke-dashoffset: 0;
+    }
+    .sp404__lens {
+      transform: translate(170px, -34px);
+    }
   }
 </style>
